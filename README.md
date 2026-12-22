@@ -2,11 +2,17 @@
 
 [Paper (PDF)](paper/square-free-large-lists.pdf) · [Statements and definitions with proofs: `Check.lean`](Check.lean) · [Statements only: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
 
+[Hexagon 2612.06026](https://hexagonmath.org/2612.06026) · [Diderot](https://projectdiderot.com/papers/9b8232ca-e88e-4625-bc19-e44415e4b526)
+
 A word is *square-free* if it has no two equal adjacent blocks. Suppose that at every step someone offers a list of *q* letters, which may depend on everything written so far, and the next letter must come from the list.
 
 **Theorem.** For *q* ≥ 5, at least as many square-free words of length *n* can be written as over one fixed alphabet of *q* letters. Offering the same letters every time gives equality. For lists fixed in advance, equality holds only if all lists are equal (Theorem 2 of the paper; a short written proof, not in Lean).
 
-Rosenfeld conjectured this for *q* = 3. That case is proved in [Square-free words from adaptive lists](https://github.com/Sinity/square-free-lists), with a large finite certificate. The proof here is short and uses no certificate and no table. The case *q* = 4 is not settled here.
+![Table with bars. After 012345 the new letter 6 leaves 2640 continuations by five letters; the old letters 0 to 5 leave 2639, 2636, 2622, 2552, 2200 and 0](paper/figure.svg)
+
+An example with lists of six letters. After `012345` one more letter is chosen, then five more follow. The table counts the square-free continuations over six letters. For the new letter `6` it keeps only the last six different letters, `123456`, as history. Each old letter leaves fewer words than the new one, by the deficit shown. The proof rests on this margin.
+
+Rosenfeld conjectured the theorem for *q* = 3. That case is proved in [Square-free words from adaptive lists](https://github.com/Sinity/square-free-lists), with a large finite certificate. The proof here is short and uses no certificate and no table. The case *q* = 4 is not settled here.
 
 ## What Lean checks
 
