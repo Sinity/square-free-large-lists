@@ -24,6 +24,12 @@ classification:
   arxiv: ["math.CO", "cs.FL", "cs.DM"]
   msc2020: ["68R15", "05A16", "68V15"]
 sources:
+  - title: "Square-free words from large lists"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://hexagonmath.org/2612.06026"
+    note: "The paper of this project, also in paper/. Its Theorem 1 and the equality for constant lists are formalized here; its Theorem 2 is not."
   - title: "Avoiding squares over words with lists of size three"
     authors: ["Matthieu Rosenfeld"]
     type: paper
