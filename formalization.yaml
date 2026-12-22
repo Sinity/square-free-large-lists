@@ -7,15 +7,15 @@ project:
     q be at least 5. In a rooted tree of depth n let every vertex at depth less
     than n have q children, joined to it by edges with distinct letters. Then
     at least as many root-to-leaf paths spell square-free words as there are
-    square-free words of length n over q letters. Offering the same q letters
-    at every vertex gives equality. The case of one list of q letters for each
-    position is included. The proof compares each vertex with the constant
-    tree through its last q different letters, and pays for the squares this
-    comparison misses with fees on edges that write a new letter. It uses no
-    finite certificate.
+    square-free words of length n over q letters. The same bound holds for
+    words whose letter at each position comes from a prescribed list of q
+    letters. For every q, offering the same q letters at every vertex gives
+    equality. The proof compares each vertex with the constant tree through its
+    last q different letters, and pays for the squares this comparison misses
+    with fees on edges that write a new letter. It uses no finite certificate.
   authors: ["Sinity"]
   responsible_maintainers: ["Sinity"]
-  license: "Apache-2.0 AND CC-BY-4.0 (Apache-2.0 for code: Lean sources and scripts/; CC-BY-4.0 for paper/; see NOTICE)"
+  license: "Apache-2.0"
 related_formalizations:
   - id: "https://github.com/Sinity/square-free-lists/tree/f45d38a5aedaa6fcc6b747e97ed5f9819212f3a0"
     relationship: adapts
@@ -71,8 +71,9 @@ fidelity:
     Trees are given by a function from prefixes to finite sets of letters;
     vertices at depth less than n must offer exactly q letters. Paths are
     lists. Theorem 2 of the paper (for lists fixed in advance, equality
-    holds only if all lists are equal) is not in Lean. The paper's written proof of Theorem 1 has the same steps and constants as the
-    Lean proof but is not a transcription of it.
+    holds only if all lists are equal) is not in Lean and not among the
+    selected theorems. The paper's written proof of Theorem 1 has the same
+    steps and constants as the Lean proof but is not a transcription of it.
 review:
   status: agent-reviewed
   reviewers: ["Anthropic Claude agents"]

@@ -41,4 +41,4 @@ No step of the proof uses these. They compute the numbers in the text, in exact 
 
 Sinity directed the project. Claude Opus 5.6 agents (Anthropic) found the arguments, formalized the main theorem and wrote the paper. The idea of fees on fresh letters comes from the paper on *q* = 3. Gemini 4 Neon (Google) audited two earlier written proofs, not the present text. No human mathematical review is claimed.
 
-Code is licensed under Apache-2.0 (`LICENSE`); the paper under CC BY 4.0 (`NOTICE`).
+The whole repository, including the paper, is licensed under Apache-2.0 (`LICENSE`). The paper is also available under CC BY 4.0 (`NOTICE`).

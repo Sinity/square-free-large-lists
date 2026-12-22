@@ -1,12 +1,13 @@
 Square-free words from large lists
 Author: Sinity
 
-Code (Lean sources and scripts/) is licensed under the Apache License,
-Version 2.0. See LICENSE.
+The whole repository, including the paper, figures and notes, is licensed under
+the Apache License, Version 2.0. See LICENSE.
 
-The paper (paper/square-free-large-lists.tex and .pdf) is licensed under the
+The author also makes the paper (paper/square-free-large-lists.tex and .pdf) available under the
 Creative Commons Attribution 4.0 International licence (CC BY 4.0),
-https://creativecommons.org/licenses/by/4.0/.
+https://creativecommons.org/licenses/by/4.0/. This is an additional permission;
+the Apache License applies to these files as well.
 
 The definitions SquareFree, listCount, continuations and countFrom in
 LargeLists/Basic.lean are taken from Sinity/square-free-lists
