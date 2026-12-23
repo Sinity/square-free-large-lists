@@ -55,6 +55,11 @@ No Lean proof uses these. They compute the numbers in the text, in exact arithme
 - `scripts/check_constants.py`: the constants in Sections 3 to 5, and the payment rule on random squares for *q* = 5 and 6.
 - `scripts/four-letters/q4relaxed.py`: checks the constants for *q* = 4 in `q4relaxed.json` (Section 7; 40 seconds, 415 MB, ends with `ALL OK`). The written proof for *q* = 4 uses this program; the Lean proof does not.
 
+## Related projects
+
+- [Square-free words from adaptive lists](https://github.com/Sinity/square-free-lists): lists of three letters, and colourings of cycles without repetitions.
+- [Power-free words from lists](https://github.com/Sinity/power-free-lists): cubes, overlaps and all exponents above 2, for lists of three or more letters.
+
 ## Contributions
 
 Sinity directed the project. Claude Opus 5.6 agents (Anthropic) found the arguments, formalized the theorems and wrote the paper. The idea of fees on fresh letters comes from the paper on *q* = 3. Gemini 4 Neon (Google) audited two earlier written proofs, not the present text. No human mathematical review is claimed.
