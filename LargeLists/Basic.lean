@@ -70,7 +70,7 @@ theorem good_iff (w : List α) : Good w ↔ ∀ s p, ¬ Sq w s p := by
         apply List.ext_getElem?
         intro i
         by_cases hi : i < p
-        · simp only [List.getElem?_take, hi, if_true, List.getElem?_drop]
+        · simp only [List.getElem?_take, hi, ite_true, List.getElem?_drop]
           exact he i hi
         · simp [hi]
       have h1 : w.drop (s+p) = (w.drop (s+p)).take p ++ w.drop (s+2*p) := by
@@ -227,7 +227,7 @@ theorem F_rename {s : List α} {e e' : α → β} (he : ∀ a ∈ s, ∀ b ∈ s
   have hfe : ∀ a ∈ s, f (e a) = e' a := by
     intro a ha
     have h : e a ∈ s.map e := List.mem_map_of_mem ha
-    simp only [f, h, dif_pos]
+    simp only [f, h, dite_eq_left]
     have := (hc _ h).choose_spec
     rw [he _ this.1 _ ha this.2]
   obtain ⟨π, hπ⟩ := exists_perm (s.map e).toFinset f (by
@@ -261,7 +261,7 @@ theorem good_single (y : α) : Good [y] := by
 
 theorem W_zero : W β 0 = 1 := by
   unfold W
-  rw [F_zero, if_pos (good_single _)]
+  rw [F_zero, ite_eq_left (good_single _)]
 
 theorem F_le_W {s : List β} (h : s ≠ []) (k : ℕ) : F s k ≤ W β k := by
   obtain ⟨t, y, rfl⟩ : ∃ t y, s = t ++ [y] := ⟨_, _, (List.dropLast_append_getLast h).symm⟩

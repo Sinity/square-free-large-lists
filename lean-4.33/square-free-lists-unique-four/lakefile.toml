@@ -1,0 +1,21 @@
+name = "UniqueFour"
+version = "0.1.0"
+defaultTargets = ["CheckUnique"]
+moreLeanArgs = ["-j2"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[require]]
+name = "FourLists"
+path = "../square-free-lists-four"
+
+[[require]]
+name = "UniqueLists"
+path = "../square-free-lists-unique"
+
+[[lean_lib]]
+name = "CheckUnique"
+roots = ["CheckUnique"]

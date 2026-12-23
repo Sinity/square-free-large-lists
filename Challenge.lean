@@ -51,6 +51,11 @@ These are the root-to-leaf paths of a tree of depth `n`. -/
 def paths {α : Type} (choices : List α → Finset α) (n : ℕ) : Set (List α) :=
   {w | w.length = n ∧ ∀ u a v, w = u ++ a :: v → a ∈ choices u}
 
+/-- Words `v` of length `k` that follow `u` when the letter written after each prefix `w`
+is in `choices w`. -/
+def pathsFrom {α : Type} (choices : List α → Finset α) (u : List α) (k : ℕ) : Set (List α) :=
+  {v | v.length = k ∧ ∀ x a y, v = x ++ a :: y → a ∈ choices (u ++ x)}
+
 /-- One list for each position. -/
 theorem fixed_lists (q : ℕ) (hq : 5 ≤ q) (n : ℕ) (α : Type) (L : Fin n → Finset α)
     (hL : ∀ i, (L i).card = q) : wordCount q n ≤ listCount L := by
@@ -66,6 +71,32 @@ theorem trees (q : ℕ) (hq : 5 ≤ q) (n : ℕ) (α : Type) (choices : List α 
 has exactly `wordCount q n` square-free paths. -/
 theorem constant (q n : ℕ) (α : Type) (A : Finset α) (hA : A.card = q) :
     Set.ncard {w ∈ paths (fun _ => A) n | Good w} = wordCount q n := by
+  sorry
+
+/-- Theorem 1 below a square-free word `u` with at most `q` different letters. The map `e`
+names these letters in the constant alphabet. -/
+theorem below (q : ℕ) (hq : 5 ≤ q) (k : ℕ) (α : Type) (choices : List α → Finset α)
+    (u : List α) (hu : Good u) (e : α → Fin q) (he : ∀ a ∈ u, ∀ b ∈ u, e a = e b → a = b)
+    (h : ∀ v : List α, v.length < k → (choices (u ++ v)).card = q) :
+    Set.ncard {v : List (Fin q) | v.length = k ∧ Good (u.map e ++ v)} ≤
+      Set.ncard {v ∈ pathsFrom choices u k | Good (u ++ v)} := by
+  sorry
+
+/-- Equality if all letters of the word written so far are offered again each time. -/
+theorem below_eq (q k : ℕ) (α : Type) (choices : List α → Finset α)
+    (u : List α) (e : α → Fin q) (he : ∀ a ∈ u, ∀ b ∈ u, e a = e b → a = b)
+    (h : ∀ v ∈ pathsFrom choices u v.length, v.length < k → Good (u ++ v) →
+      (choices (u ++ v)).card = q ∧ ∀ a ∈ u ++ v, a ∈ choices (u ++ v)) :
+    Set.ncard {v ∈ pathsFrom choices u k | Good (u ++ v)} =
+      Set.ncard {v : List (Fin q) | v.length = k ∧ Good (u.map e ++ v)} := by
+  sorry
+
+/-- The tree in which every word is offered its own letters again has `wordCount q n`
+square-free paths. -/
+theorem trees_eq (q : ℕ) (hq : 1 ≤ q) (n : ℕ) (α : Type) (choices : List α → Finset α)
+    (h : ∀ u ∈ paths choices u.length, u.length < n → Good u →
+      (choices u).card = q ∧ ∀ a ∈ u, a ∈ choices u) :
+    Set.ncard {w ∈ paths choices n | Good w} = wordCount q n := by
   sorry
 
 end Check

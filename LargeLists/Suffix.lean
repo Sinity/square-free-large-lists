@@ -136,6 +136,13 @@ theorem card_snoc {s : List α} {z : α} (h : z ∉ s) :
   have : (s ++ [z]).toFinset = insert z s.toFinset := by ext a; simp
   rw [this, card_insert_of_notMem (by simpa using h)]
 
+theorem Fresh.lt_card {q : ℕ} {u : List α} {z : α} (h : Fresh q u z) :
+    q < (u ++ [z]).toFinset.card := by
+  have h1 := card_snoc h.2
+  have h2 := card_mono (snoc_suffix.mpr (suf_suffix q u) : suf q u ++ [z] <:+ u ++ [z])
+  have := h.1
+  omega
+
 theorem Fresh.split {q : ℕ} {u : List α} {z : α} (hq : 1 ≤ q) (h : Fresh q u z) :
     ∃ G o, suf q u = G ++ o :: suf (q-1) u ∧ o ∉ suf (q-1) u ∧ (suf (q-1) u).toFinset.card = q-1 ∧
       z ∉ suf (q-1) u ∧ z ≠ o := by

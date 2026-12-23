@@ -4,7 +4,10 @@
   "theorem_names": [
     "Check.trees",
     "Check.fixed_lists",
-    "Check.constant"
+    "Check.constant",
+    "Check.below",
+    "Check.below_eq",
+    "Check.trees_eq"
   ],
   "definition_names": [],
   "permitted_axioms": [

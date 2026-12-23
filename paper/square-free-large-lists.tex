@@ -1,114 +1,180 @@
-% Preamble. Compile square-free-large-lists.tex twice with pdfLaTeX (newpx, sourcesanspro).
 \documentclass[11pt,a4paper]{article}
+\makeatletter
+% Shared style of the Sinity mathematics papers, included here so that this file needs no other.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% --- reproducible PDF
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
 \usepackage[T1]{fontenc}
 \usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage{newpxtext,newpxmath}
-% Select the T1 family directly. No LY1 encoding is required.
-\makeatletter
-\newcommand*{\SourceSansPro@scale}{0.94}
-\makeatother
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
 \renewcommand*{\sfdefault}{SourceSansPro-TLF}
 \usepackage{microtype}
-\usepackage{tikz,fancyhdr,needspace}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
 \usepackage[unicode,hidelinks]{hyperref}
-
-\definecolor{ink}{HTML}{152B38}
-\definecolor{bodyink}{HTML}{17232B}
-\definecolor{jade}{HTML}{006F68}
-\definecolor{muted}{HTML}{4B626B}
-\definecolor{thinrule}{HTML}{B9CDCC}
 \hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
-  pdfauthor={Sinity},pdftitle={Square-free words from large lists},
-  pdfsubject={Constant lists minimize the number of square-free words},
-  pdfkeywords={combinatorics on words, online nonrepetitive colouring, Thue, formal languages}}
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
 \urlstyle{same}
-\newcommand{\question}{https://arxiv.org/pdf/2611.26768\#page=13}
-\newcommand{\early}{https://arxiv.org/pdf/2104.09965v2\#page=10}
-\newcommand{\lts}{https://lefttosolve.com/p/square-free-words-from-three-letter-lists}
-\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
-\newcommand{\pos}[1]{\left[#1\right]_{+}}
-\newcommand{\ee}{\varepsilon}
-\newcommand{\sq}{\hfill\textcolor{jade}{$\blacksquare$}}
-\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
-\definecolor{clay}{HTML}{AC4D29}
-\definecolor{wash}{HTML}{EAF3F0}
-\definecolor{warm}{HTML}{F9EDE7}
-\setlength{\jot}{4pt}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{1.5em}
-\setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}
-\setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}
-\renewcommand{\baselinestretch}{1.04}
-\clubpenalty=10000
-\widowpenalty=10000
-\displaywidowpenalty=10000
-\brokenpenalty=7500
-\raggedbottom
-\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
-\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
-\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
-\fancyhead[R]{\masthead{Square-free words from large lists}}
-\fancyfoot[L]{\masthead{\href{\question}{Rosenfeld, §8}\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}22 December 2026}}
-\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
-\renewcommand{\headrulewidth}{.4pt}
-\renewcommand{\footrulewidth}{0pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
-\fancypagestyle{opening}{
-  \fancyhead[L]{\color{jade}\smallcapline{COMBINATORICS ON WORDS}}
-  \fancyhead[R]{\masthead{Version 1\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}22 December 2026}}
-  \fancyfoot[L]{\masthead{\href{\question}{The conjecture for three letters}\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}\hyperref[sec:6]{What is verified}}}
-}
-
-\makeatletter
-\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
-  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
-\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
-\makeatother
-\newcommand{\parttitle}[2]{%
-  \Needspace{7\baselineskip}\par\addvspace{16pt}%
-  \phantomsection\pdfbookmark[1]{#2}{sec:#1}%
-  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
-  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
-  \nobreak\vspace{1.5pt}\nobreak}
-\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
-\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
-  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
-
 \DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
 \DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
 \DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
 \DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
 \DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
 \DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
 \DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
-
-\usetikzlibrary{decorations.pathreplacing}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={Square-free words from large lists},pdfsubject={Constant lists minimize the number of square-free words},pdfkeywords={combinatorics on words, online nonrepetitive colouring, Thue, formal languages}}
+\field{COMBINATORICS ON WORDS}\version{Version 2}\paperdate{23 December 2026}
+\shorttitle{Square-free words from large lists}
+\footlinks{\href{\question}{The conjecture for three letters}\slashsep\hyperref[sec:6]{What is verified}}
+\newcommand{\question}{https://arxiv.org/pdf/2611.26768\#page=13}
+\newcommand{\early}{https://arxiv.org/pdf/2104.09965v2\#page=10}
+\newcommand{\lts}{https://lefttosolve.com/p/square-free-words-from-three-letter-lists}
+\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\newcommand{\ee}{\varepsilon}
 \newcommand{\lam}{\lambda}
 \newcommand{\half}{\tfrac12}
-\newcommand{\stmt}[1]{\par\addvspace{7pt}\orient{#1}\quad}
-\newcommand{\pf}{\par\textit{Proof.}\ }
-\newcommand{\lean}[1]{\texttt{\small #1}}
-\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
-\hypersetup{hypertexnames=false}
 \begin{document}
-\color{bodyink}
-\thispagestyle{opening}
-\pdfbookmark[0]{Square-free words from large lists}{title}
-{\fontsize{30.5}{34.5}\selectfont\bfseries\color{ink}
-Square-free words\\from large lists\par}
-\vspace{10pt}
-{\sffamily\color{ink}\large\bfseries Sinity}\par
-{\sffamily\small\color{muted}Research directed by Sinity. AI systems developed the proof, code and exposition.}
-
-\vspace{9pt}
+\papertitle{Square-free words\\from large lists}{Directed by Sinity. AI systems developed the proof, code and exposition.}
 A word is \emph{square-free} if it has no two equal adjacent blocks: \word{012102} is
 square-free, \word{01\textcolor{clay}{2020}} is not. Write $T_q(n)$ for the number of
 square-free words of length $n$ over $q$ letters. Suppose that the letters are offered
@@ -116,41 +182,41 @@ in lists: at every step someone names $q$ letters, and the next letter must be o
 them. The lists may change from step to step, and may depend on everything written so far.
 Which lists leave the fewest square-free words?
 
-\vspace{8pt}\hairline\vspace{7pt}
-\orient{THEOREM 1}\par
-Let $q\ge 5$. In a rooted tree of depth $n$, let every vertex at depth less than $n$ have
+\thmbox{THEOREM 1}{Let $q\ge 4$. In a rooted tree of depth $n$, let every vertex at depth less than $n$ have
 $q$ children, joined to it by edges with distinct letters. Then
 \[ \mbox{\color{ink}\fontsize{14.8}{19}\selectfont$\#\{\text{root-to-leaf paths that spell square-free words}\}\ \ge\ \textcolor{jade}{T_q(n)}$\,.}\]
-Offering the same $q$ letters at every vertex gives equality.
-\vspace{8pt}\hairline\vspace{8pt}
+Offering the same $q$ letters at every vertex gives equality.}
+
+\fig{1}{\offer{010}{0/x,1/x,2/o,3/o,4/o}\hspace{16mm}\offer{010}{2/o,3/o,4/o,5/o,6/o}}{One step for $q=5$, after \word{010}. Left: the letters \word0 to \word4 are offered. The dashed branches \word{0100} and \word{0101} end in a square, and three words go on. Right: with five new letters all five go on. Theorem~1 says that whoever wants few square-free words in the end can do no better than to offer the same letters every time.}
+
+A vertex stands for the word written so far, and its children are the letters offered next. The \emph{constant tree} offers the same $q$ letters at every vertex. For example, $T_5(3)=80$: whatever five letters are offered at each step, at least 80 of the 125 words of length 3 are square-free.
 
 In particular, for any sets $L_1,\dots,L_n$ of $q$ letters each, at least $T_q(n)$
-square-free words $w$ have $w_i\in L_i$ for all $i$. For such lists, fixed in advance, equality holds only if they are all
-equal (Theorem~2, at the end of Section~5).
+square-free words $w$ have $w_i\in L_i$ for all $i$. For such lists, fixed in advance, equality holds only if they are all equal (Theorem~2).
+Together with the case $q=3$~\cite{3} and the easy cases $q\le2$ (Section~7), the inequality of Theorem~1 holds for every $q$.
+There is also a version for random letters: if no letter ever has conditional probability above $1/q$, then a random word is square-free with probability at least $T_q(n)/q^n$ (Theorem~3).
 
-The proof compares each vertex with the constant tree by looking only at its last $q$ different letters. Offering a new letter gains words. Forgetting the older history loses sight of the squares that
-reach back into it. Each such square is paid for by one of two new letters inside it, and the gain there is large enough. The proof uses no computer search and no table. Lean~4 has checked Theorem~1.
+The proof compares each vertex with the constant tree. We remember only the last $q$ different letters. This has a cost: we miss some squares that began earlier. It is covered by a gain: a letter that is new to the remembered part leaves more continuations than an old one. Each missed square is paid for by one of two new letters inside it. For $q\ge5$ the proof uses no computer search; for $q=4$ it needs a finite table of constants.  Lean~4 has checked Theorems~1 and~2.
 
 \subsection*{Background}
 Rosenfeld proved that lists of three letters always admit an infinite square-free word, with
-at least $c\,(5/4)^n$ words of length $n$~[1]. He conjectured that identical lists are the
+at least $c\,(5/4)^n$ words of length $n$~\cite{1}. He conjectured that identical lists are the
 worst case for three letters, and expects the same when the lists are chosen adaptively
-[1,~\S8]; an earlier form of both questions is in~[2,~\S6]. The case $q=3$ was settled in~[3]
+\cite[\S8]{1}; an earlier form of both questions is in~\cite[\S6]{2}. The case $q=3$ was settled in~\cite{3}
 with a large finite certificate, and the inequality for all $q\ge3$ was conjectured there from
 computations up to length 13. The idea of paying for lost squares with fees on edges that write a new letter comes from that paper. For lists of $r\ge4$ letters, the best general statement we
-found is a lower bound: at least $\bigl(\half(r+\sqrt{r^2-4r})\bigr)^n$ words~[4,~Theorem~3.8].
-For $r=4$ this is $2^n$, and Rosenfeld improved it to $2.45^n$~[2,~\S3], noting the intuition that identical lists are the worst case.
+found is a lower bound: at least $\bigl(\half(r+\sqrt{r^2-4r})\bigr)^n$ words~\cite[Theorem~3.8]{4}.
+For $r=4$ this is $2^n$, and Rosenfeld improved it to $2.45^n$~\cite[\S3]{2}, noting the intuition that identical lists are the worst case.
 These bounds do not compare a list assignment with the constant one.
 
 The closest results of that kind concern proper colourings of graphs. The minimum number of
 colourings over all assignments of $k$-element lists is the \emph{list-color function}
 $P_\ell(G,k)$, and constant lists attain it once $k$ is large, for instance when
-$k\ge 23.41\,\Delta(G)$~[5]. This can fail for small $k$, and equality at $k$ does not imply
-equality at $k+1$~[6]. Nonrepetitive colouring of general graphs behaves worse still: planar graphs
+$k\ge 23.41\,\Delta(G)$~\cite{5}. This can fail for small $k$, and equality at $k$ does not imply
+equality at $k+1$~\cite{6}. Nonrepetitive colouring of general graphs behaves worse still: planar graphs
 have bounded nonrepetitive chromatic number and unbounded nonrepetitive list chromatic
-number~[2,~\S1]. So constant lists are not extremal for a general reason. For paths they are.
+number~\cite[\S1]{2}. So constant lists are not extremal for a general reason. For paths they are.
 
-\newpage
 \parttitle{1}{Why this is not obvious}
 
 After a word $u$, a letter that already occurs in $u$ seems more dangerous than a new one,
@@ -159,25 +225,30 @@ destroy words. There are two natural ways to make this precise, and both are fal
 
 \subsection*{The trees do not embed}
 One could look for an injection from the constant tree of square-free words into any other tree
-that preserves prefixes. For $q=3,4,5,6$ an exact search shows that this is impossible at length
-$6$ for some adaptive lists. After \word{01} the constant tree has the child \word{010}, and it
-may have to be matched with a child of another shape, such as \word{012}. With three more letters to
-write and $q=6$, the first has $96$ continuations and the second always has at least $115$. Still, for some
-lists the tree below \word{012} contains no copy of the tree below \word{010}. The comparison works for the
+that preserves length and prefixes. For every $q\ge3$ this is impossible from length $6$ on, for some adaptive lists. (Up to length $5$ such an injection always exists for $q=3,4,5,6$, by an exact search.)
+
+Here are such lists. After a word \word{$ab$} of two letters, offer $q$ letters without $a$. After every other word, offer $q$ letters that include its first three letters, or all its letters if it is shorter. Suppose that there is an injection. It sends \word{010} to a square-free word \word{$abc$}, and $a,b,c$ are different because $a$ was not offered.
+
+\emph{Some \word{$010p$} goes to \word{$abca$}.} The word \word{010} has $q-2$ square-free children \word{$010p$}, with $p\ne0,1$, and each of these has $q-1$ square-free children. After \word{$abc$} the possible letters are $a$, $b$ and $q-3$ others. But \word{$abcb$} has at most $q-2$ square-free children: $b$ and $c$ are offered, and both complete a square. So no \word{$010p$} goes there, and the $q-2$ words fill all other places, among them \word{$abca$}.
+
+\emph{There is no room below \word{$abca$}.} This \word{$010p$} has $q-2$ square-free children \word{$010px$}, with $x\ne0,p$, and each again has $q-1$ square-free children. After \word{$abca$} the possible letters are $b$, $c$ and $q-3$ others. But \word{$abcab$} and \word{$abcac$} have at most $q-2$ square-free children each, since \word{$abcabb$}, \word{$abcabc$}, \word{$abcacc$} and \word{$abcaca$} contain squares. So $q-3$ places are left for $q-2$ words, a contradiction.
+
+Counting does not show this obstruction. For $q=6$ and three more letters, \word{010} has $96$ square-free continuations, and by the same search \word{012} always has at least $115$. The comparison works for the
 sum over all children, not child by child.
 
 \subsection*{Merging letters can help}
 One could also hope that identifying two letters of the history never increases the number of
-continuations. Let $V_q(u,k)$ be the least number of square-free continuations of $u$ by $k$
-letters over all adaptive $q$-letter lists. Replacing \word{3} by \word{2} in \word{012031}
-gives \word{012021}, and
-\[ V_4:\ 53<54,\qquad V_5:\ 206<207,\qquad V_6:\ 547<548 \qquad (k=4). \]
-The merged word has more continuations. We found such exceptions for $q=4,5,6$, so an induction on
-this statement cannot start.
+continuations. That is false. Write \word{1} for \word{3} in \word{01230}. The result \word{01210} looks more repetitive, but it has more square-free continuations by four letters, all taken from one fixed alphabet:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l@{\hspace{9mm}}r@{\hspace{9mm}}r@{\hspace{9mm}}r@{}}
+\textcolor{jade}{\sffamily\bfseries letters in all} & 4 & 5 & 6\\[1pt]
+continuations of \word{01230} & 53 & 206 & 547\\
+continuations of \word{01210} & 54 & 207 & 548\\
+\end{tabular}\end{center}
+So an induction on this statement cannot start. Lean has checked these six numbers. They are also the minima over all adaptive lists of $q$ letters that begin after the given word: for five and six letters by the last remark on Theorem~1 in Section~5, and for four letters by an exact computation.
 
 \subsection*{What is true}
-\begin{center}
-\begin{tikzpicture}[x=17mm,y=8.3mm,font=\sffamily\small]
+\fig{2}{\begin{tikzpicture}[x=17mm,y=8.3mm,font=\sffamily\small]
   \foreach \v/\c/\g/\w/\len [count=\i from 0] in
    {0/2639/1/1/.10,1/2636/4/5/.60,2/2622/18/25/1.26,3/2552/88/120/1.94,4/2200/440/580/2.64,5/0/2640/2780/3.42}{
     \node[text=ink] at (0,-\i) {\word{012345\textcolor{clay}{\v}}};
@@ -192,10 +263,7 @@ this statement cannot start.
   \node[text=muted,anchor=east] at (1.35,1) {words};
   \node[text=muted,anchor=west] at (1.68,1) {deficit against a new letter (log scale)};
   \node[text=muted,anchor=east] at (6.45,1) {$W_{5-r}$};
-\end{tikzpicture}
-\end{center}
-\vspace{-4pt}
-{\small\textbf{Figure 1.} Six letters, history \word{012345}, one more letter, then five more. The
+\end{tikzpicture}}{Six letters, history \word{012345}, one more letter, then five more. The
 column \emph{words} counts the square-free continuations by five letters, over six letters, of the
 part of the history that still matters: all of \word{012345}$y$ for an old letter $y$, and
 \word{123456} for the new letter. If $r$ letters follow the last occurrence of $y$, the deficit
@@ -207,7 +275,6 @@ one must first copy the $r$ letters that followed it, and the words lost are tho
 continue after this copy. The margin is large against a recent letter and very small against the oldest
 one, here $1$ in $2640$. The proof lives on this margin.
 
-\newpage
 \parttitle{2}{Fees on fresh letters}
 
 Fix $q\ge5$. For a word $s$ with at most $q$ different letters let $F_k(s)$ be the number of words
@@ -227,7 +294,7 @@ of a vertex is at most the sum over its children, but there are two effects to b
 is not among them. Put $S=S_{q-1}(u)$ and let $o$ be the letter before it, so that
 \[ S_q(u)=\cdots o\,S,\qquad o\notin S,\qquad S_q(uz)=S\,z . \]
 By renaming, $H_j(uz)=F_j(So)$. The constant alphabet has an old letter $y$ in place of $z$, with
-$F_j(S_q(u)\,y)$ continuations. Lemmas~5 and~6 show that this is never larger; Figure~1 is an example.
+$F_j(S_q(u)\,y)$ continuations. Lemmas~5 and~6 show that this is never larger; Figure~2 is an example.
 
 \textbf{A loss.} The potential forgets everything before $S_q(u)$. A vertex $w$ can
 contain a square $XX$ that $S_q(w)$ does not show. Then $w$ has positive potential, but no
@@ -324,7 +391,7 @@ the repeated part has at most $r+1$ letters, since it does not contain $o$. So $
 The difference is at least $0.18\,W_{k-r-1}$, and $r+1\le|S|$. \sq
 
 \vspace{5pt}
-Next we compare $o$ after $S$ with $o$ after $oS$: the letter $o$ comes back. This is the narrow case in Figure~1. Now a square can use the first $o$. The most direct one is $(oS)^2$, so
+Next we compare $o$ after $S$ with $o$ after $oS$: the letter $o$ comes back. This is the narrow case in Figure~2. Now a square can use the first $o$. The most direct one is $(oS)^2$, so
 \begin{equation}
  F_k(So)-F_k(oSo)\ \ge\ F_{k-|S|}(S\,o\,S)\qquad(k\ge|S|). \tag{4}
 \end{equation}
@@ -339,7 +406,7 @@ Let $S$ have $q-1$ different letters, $L=|S|$, and let $\Delta=F_k(So)-F_k(oSo)$
 \entry{d}{If $S$ is not dead, then $\Delta\ge0.8\,W_{k-L-2}$ for $k\ge L+2$.}
 \entry{e}{In every case $\Delta\ge0.96\,W_{k-L-4}$ for $k\ge L+4$.}
 
-\pf Note that $L\ge4$. For (a) to (d) we use (4), prescribe the first few letters after $SoS$ with $F_i(h')\ge F_{i-1}(h'a)$ for every letter $a$, and apply (3) to the resulting word $h$. In (b), (c) and (d) all proper prefixes of $h$ are square-free, so a square in $h$
+\pf Each part chooses a continuation $h$ of $So$ that does not continue $oSo$, lists the periods that are visible in $h$, and adds up their costs in (3). Note that $L\ge4$. For (a) to (d) we use (4), prescribe the first few letters after $SoS$ with $F_i(h')\ge F_{i-1}(h'a)$ for every letter $a$, and apply (3) to the resulting word $h$. In (b), (c) and (d) all proper prefixes of $h$ are square-free, so a square in $h$
 would be a suffix. That is the case $d=P$ of a repeat, and the restrictions on $P$ and $d$ below exclude it. So $h$ is square-free.
 
 \textbf{(a)} Take $h=SoS$. Suppose that the last $d>|E|$ letters of $h$ also stand $P$ places earlier. They include the last $zE$. The partner of its $z$ is not $o$ and not in a $T$, so it lies in the $zE$ of the first $S$. If it is the
@@ -413,8 +480,7 @@ Let $t$ be the first letter of the second $X$ that is not a letter of $Sz$. It e
 $0\le i\le\delta$. The second payer is the edge from $v=u\,z\,Y\,Z$ to $vt$.
 
 \noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}
-\begin{center}
-\begin{tikzpicture}[x=6.2mm,y=6.4mm,line cap=round]
+\fig{3}{\begin{tikzpicture}[x=6.2mm,y=6.4mm,line cap=round]
   \foreach \i in {0,10}{
     \fill[wash,rounded corners=1pt] (\i+1.54,-.45) rectangle (\i+8.46,.45);
     \foreach \v [count=\j from 1] in {0,1,2,3,4,1,2,3,5,1}{
@@ -431,10 +497,7 @@ $0\le i\le\delta$. The second payer is the edge from $v=u\,z\,Y\,Z$ to $vt$.
   \draw[clay,->,line width=.6pt] (11,-1.45)--(11,-.55); \node[text=clay,font=\sffamily\footnotesize] at (11.8,-1.8) {second payer};
   \draw[decorate,decoration={brace,mirror,amplitude=4pt},muted] (11.6,-.65)--(20.4,-.65);
   \node[text=muted,font=\sffamily\footnotesize] at (17,-1.35) {nine letters are forced};
-\end{tikzpicture}
-\end{center}
-\vspace{-5pt}
-{\small\textbf{Figure 2.} A square $XX$ with $|X|=10$ and six different letters, for $q=5$. Here $S=\word{1234123}$, $D=S'=\word{123}$, $b=\word4$, $\delta=i=0$ and $r=1$. The last five different
+\end{tikzpicture}}{A square $XX$ with $|X|=10$ and six different letters, for $q=5$. Here $S=\word{1234123}$, $D=S'=\word{123}$, $b=\word4$, $\delta=i=0$ and $r=1$. The last five different
 letters of the word are \word1, \word5, \word3, \word2, \word4, so the potential does not see the square. The edge to \word{5} is the first payer. The square is short, so the edge to \word{0} pays instead. There $S_{4}(v)=\word{12351}$ has
 length $5$, and the cost is at most $\lam^{4}W_{j'-5}$.}
 \end{minipage}
@@ -486,87 +549,263 @@ In the first two rows Lemma~6 is applied with $z'$ in place of $z$, and in the t
 $j\ge L+2$, and $j\ge L+4$ if $r+\delta\ge4$, while a second payer has $j\ge L+e\ge L+4$ by Lemma~9. At a fresh edge that pays nothing, (1) holds by the first part of Lemma~5 and because $F_j(oSo)\le F_j(So)$.
 
 So (1) holds at every fresh edge. Both payers of $w$ lie strictly above $w$, on square-free vertices. The fees add up to $\sum_{w\in\Omega}W_{n-|w|}$, and (2) becomes
-$T_q(n)\le\#\{\text{square-free leaves}\}$. This proves Theorem~1. \sq
+$T_q(n)\le\#\{\text{square-free leaves}\}$. This proves Theorem~1 for $q\ge5$; Section~7 treats $q=4$. \sq
+
+\textbf{Starting from a given word.} The same proof works below any square-free word $u$ with at most $q$ different letters, for $q\ge5$: \emph{if every vertex offers $q$ letters, at least $F_k(u)$ square-free words of length $|u|+k$ begin with $u$.}
+Offering the same $q$ letters each time, among them those of $u$, gives equality. For the proof, let $n=|u|+k$ and add Lemma~2 only over the square-free vertices from $u$ on. The potential at $u$ is $F_k(u)$, because $S_q(u)=u$. So the left side of (2) becomes $F_k(u)$, and $\Omega$ contains only vertices below $u$. At a fresh edge the word has more than $q$ different letters,
+so the edge lies below $u$. Hence both payers of every $w\in\Omega$ are among the edges we count.
 
 \subsection*{When equality holds}
 \stmt{THEOREM 2}
-Let $q\ge5$ and $n\ge1$, and let $L_1,\dots,L_n$ be sets of $q$ letters each. If exactly $T_q(n)$ square-free words $w$ have $w_i\in L_i$ for all $i$, then $L_1=\dots=L_n$.
+Let $q\ge4$ and $n\ge1$, and let $L_1,\dots,L_n$ be sets of $q$ letters each. If exactly $T_q(n)$ square-free words $w$ have $w_i\in L_i$ for all $i$, then $L_1=\dots=L_n$.
 \pf For $n=1$ there is nothing to prove. Suppose that the lists are not all equal, and let $m\ge2$ be the first position with $L_m\ne L_1$. Take $y\in L_1\setminus L_m$ and $c\in L_m\setminus L_1$. By renaming letters, there is a
-square-free word $u$ of length $m-1$ over $L_1$ that ends in $y$. It follows the lists. In the tree of the lists replace the child $uc$, at this one vertex $u$, by $uy$, with any lists below it. The word $uy$ ends in $yy$, so the
+square-free word $u$ of length $m-1$ over $L_1$ that ends in $y$. It follows the lists, and it does not contain $c$, because $c\notin L_1$. In the tree of the lists replace the child $uc$, at this one vertex $u$, by $uy$, with any lists below it. The word $uy$ ends in $yy$, so the
 number of square-free leaves falls by exactly the number $N$ of those below $uc$. By Theorem~1 the new tree still has at least $T_q(n)$ of them. So the lists admit at least $T_q(n)+N$ square-free words, and it remains to show $N>0$.
 
-Let $N_k$ be the number of square-free words $v$ of length $k$ with $v_i\in L_{m+i}\setminus\{c\}$ for all $i$. These sets have at least four letters. A word of length $k+1$ that ends in a square of period $p$ is determined by its first
-$k+1-p\ge1$ letters, so $N_{k+1}\ge4N_k-\sum_{i=1}^{k}N_i$, as in Lemma~3. With $N_0=1$, induction gives $N_{k+1}\ge2N_k$, since the sum is then less than $2N_k$. So $N_{n-m}>0$. If $v$ is counted there, $ucv$ is square-free, because $c$ occurs in neither $u$ nor $v$. \sq
+Let $N_k$ be the number of words $v$ of length $k$ that follow the lists $L_{m+1},L_{m+2},\dots$ and for which $ucv$ is square-free. Then $N_0=1$. Each of the $N_k$ words can be extended by at least four letters. Suppose that the last letter
+completes a square, of period $p$. This $c$ does not lie in the second half of the square, because the first half would then contain a $c$ inside $u$, which has none. So the second half lies after $c$, and the extended word is determined by $p$ and
+its first $k+1-p$ letters after $c$. Hence
+\[ N_{k+1}\ \ge\ 4N_k-(N_0+N_1+\dots+N_k)\ \ge\ 2N_k . \]
+The second inequality is an induction: if each number is at least twice the one before, the sum is less than $2N_k$. So $N=N_{n-m}>0$. \sq
 
 \vspace{5pt}
-The proof for $q=3$ in [3,~\S12] rests on the same idea: offering the letter just written gains nothing. For adaptive lists there are other cases of equality. For instance, one may offer after every first letter $a$ the letter $a$ and any
-$q-1$ others, chosen differently for each $a$, and then keep that list: letters not yet used are interchangeable.
+The proof uses only Theorem~1 and $q\ge4$. For $q=3$, the proof in \cite[\S12]{3} rests on the same idea: offering the letter just written gains nothing.
 
-\parttitle{6}{What is verified}\label{sec:6}
-Lean~4.37.1 with Mathlib has checked Theorem~1 in full, together with its form for fixed lists and the equality for constant lists. The proof has about
-$3\,800$ lines in eight files and follows the proof above, with the same constants. There is no \texttt{sorry}, and the three theorems depend only on the standard
-axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A separate file, \texttt{Check.lean}, restates the definitions from scratch and has the
-inequality for trees and for fixed lists and the equality, as \lean{trees}, \lean{fixed\_lists} and \lean{constant}. It can be read without the rest. Theorem~2 is not in Lean. The source is at
+For adaptive lists there are other cases of equality. \emph{Suppose that at every square-free vertex $u$ that can be reached, all letters of $u$ are offered again. Then the tree has exactly $T_q(n)$ square-free leaves}, no matter which new letters are offered beside them. For instance, one may offer after every first letter $a$ the letter $a$ and any $q-1$ others, chosen differently for each $a$, and then keep that list.
+
+For the proof, note that a reachable square-free vertex $u$ with letters still to come has at most $q$ different letters, since all of them are among the $q$ letters offered there. We show by induction on the number $k$ of letters to come that below such a $u$ there are exactly $F_k(u)$ square-free leaves. The $q$ letters offered at $u$ include all letters of $u$, so they can be renamed to the $q$ letters of a fixed alphabet that contains the letters of $u$. A child $uc$ without a square is again reachable, and by induction it has $F_{k-1}(uc)$ square-free leaves below it. This number does not change under renaming. The sum over the children is $F_k(u)$.
+
+\subsection*{Random letters}
+Lists that depend on the past may look artificial. They are what one needs for random words with dependent letters.
+
+\stmt[clay]{THEOREM 3}
+Let $q\ge4$, and let $X_1,\dots,X_n$ be random letters from a finite alphabet. Suppose that for every $i$ and every possible value of $X_1\cdots X_{i-1}$, no letter has conditional probability above $1/q$ of being $X_i$. Then
+\[ \Pr(X_1\cdots X_n\text{ is square-free})\ \ge\ \frac{T_q(n)}{q^n}. \]
+Independent uniform letters from one alphabet of $q$ letters give equality. If the $X_i$ are independent and $n\ge2$, there is equality only in this case.
+\pf \emph{One letter.} The possible laws of one letter form the polytope of all vectors $(p_a)$ with $0\le p_a\le1/q$ and $\sum_ap_a=1$. At a vertex of it at most one coordinate lies strictly between $0$ and $1/q$. The sum of the coordinates is $q\cdot\frac1q$, so there is none. So the vertices are the uniform laws on sets of $q$ letters, and every law in the polytope is a mixture of these: one first draws a random set of $q$ letters and then a uniform letter from it.
+
+\emph{The word.} For every word $u$ of length less than $n$ draw such a random set $S(u)$ for the conditional law of the next letter after $u$ (any set of $q$ letters if $u$ has probability $0$), independently for all $u$. Then walk from the empty word, choosing each time a uniform letter from the set at the present word. The word obtained has the law of $X_1\cdots X_n$, because each word visits different vertices, whose sets are independent. Once all sets are drawn, it is a uniform path in a tree in which every vertex offers $q$ letters. By Theorem~1 at least $T_q(n)$ of the $q^n$ paths are square-free. Now average over the sets.
+
+\emph{Equality for independent letters.} Here one random set $S_i$ for each position is enough, and the sets are independent. If there is equality, then almost surely exactly $T_q(n)$ square-free words follow $S_1,\dots,S_n$, so $S_1=\dots=S_n$ by Theorem~2. Independent sets that are almost surely equal are constant. \sq
+
+\vspace{5pt}
+So among all random sources in which no letter ever has probability above $1/q$, the uniform source on $q$ letters gives the fewest square-free words on average. The theorem also holds for $q=3$, by~\cite{3}. If the bound on the probabilities is not of the form $1/q$ with an integer $q$, the vertices have one smaller coordinate and we prove nothing.
+
+\parttitle{6}{What is verified}
+Lean~4 with Mathlib has checked Theorem~1 in full, together with its form for fixed lists and the equality for constant lists. There is no \texttt{sorry} and no \texttt{native\_decide}, and all theorems named here depend only on the standard
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In each project a file \texttt{Check.lean} restates the definitions from scratch and has the statements; it can be read without the rest. Everything is at
 \href{https://github.com/Sinity/square-free-large-lists}{github.com/Sinity/square-free-large-lists}.
+
+\textbf{Five and more letters.} The main project uses Lean~4.37.1. The proof of Theorem~1 has about $3\,800$ lines and follows Sections~2 to~5, with the same constants. The statements are \lean{trees}, \lean{fixed_lists} and \lean{constant}, the last one for every~$q$.
+
+\textbf{Four letters.} The project \texttt{lean-4.33/square-free-lists-four} uses Lean~4.33.1 and a copy of the proof for $q\ge5$ for that version. It has the same two statements for all $q\ge4$:
+
 {\small
 \begin{verbatim}
-theorem trees (q : ℕ) (hq : 5 ≤ q) (n : ℕ) (α : Type)
+theorem trees (q : ℕ) (hq : 4 ≤ q) (n : ℕ) (α : Type)
     (choices : List α → Finset α)
     (h : ∀ u : List α, u.length < n → (choices u).card = q) :
     wordCount q n ≤ Set.ncard {w ∈ paths choices n | Good w}
 \end{verbatim}}
 \vspace{-3pt}
-Here \lean{choices u} is the list offered after the word \lean{u}, \lean{paths} are the words that follow the lists, and \lean{Good} means square-free. The parts correspond as follows.
+Here \lean{choices u} is the list offered after the word \lean{u}, \lean{paths} are the words that follow the lists, and \lean{Good} means square-free. This proof has $90$ files with about $18\,000$ lines; a quarter of them are tables. It follows Section~7 with the same constants $\mathrm{hi}$, $\mathrm{lo}$ and $\theta$. All finite calculations are made by the kernel of Lean. The program described at the end of that proof is not used, except that scripts took the tables from its certificate.
+
+\textbf{Theorem 2.} The project \texttt{lean-4.33/square-free-lists-unique} proves that Theorem~2 follows from Theorem~1, for every $q\ge4$. Together with the project for four letters this gives Theorem~2 for all $q\ge4$: \lean{fixed_lists_unique} in \texttt{lean-4.33/square-free-lists-unique-four}.
+
+The parts correspond as follows, first for $q\ge5$ and then for $q=4$.
 
 {\small\renewcommand{\arraystretch}{1.12}
 \begin{center}\begin{tabular}{@{}l@{\hspace{4mm}}l@{\hspace{5mm}}l@{\hspace{4mm}}l@{}}
-Lemma 2 & \lean{vertex} & Lemma 7 & \lean{ends\_double}, \lean{dead\_length}\\
-Lemma 3 & \lean{W\_ratio}, \lean{W\_prod} & Lemma 8 & \lean{exists\_dec}\\
-Lemma 4 & \lean{F\_lower}, \lean{count\_first} & Lemma 9 & \lean{Second.fresh}, \lean{Second.facts}\\
-Lemma 5 & \lean{exchange}, \lean{gap\_ne} & (5), (6) & \lean{sum\_all}, \lean{second\_le}, \lean{second\_three}\\
-Lemma 6a--c & \lean{gap\_tail}, \lean{gap\_xyx}, \lean{gap\_left} & (7) & \lean{sum\_mid}, \lean{sum\_long}\\
-Lemma 6d, e & \lean{gap\_mid}, \lean{gap\_beta} & rule, table & \lean{Short}, \lean{FeeOk}\\
+Lemma 2 & \lean{vertex} & Lemma 7 & \lean{ends_double}, \lean{dead_length}\\
+Lemma 3 & \lean{W_ratio}, \lean{W_prod} & Lemma 8 & \lean{exists_dec}\\
+Lemma 4 & \lean{F_lower}, \lean{count_first} & Lemma 9 & \lean{Second.fresh}, \lean{Second.facts}\\
+Lemma 5 & \lean{exchange}, \lean{gap_ne} & (5), (6) & \lean{sum_all}, \lean{second_le}, \lean{second_three}\\
+Lemma 6a--c & \lean{gap_tail}, \lean{gap_xyx}, \lean{gap_left} & (7) & \lean{sum_mid}, \lean{sum_long}\\
+Lemma 6d, e & \lean{gap_mid}, \lean{gap_beta} & rule, table & \lean{Short}, \lean{FeeOk}\\
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{}}
+Lemma 10, (9) & \lean{F_kills_le}, \lean{F_kills_ge}, \lean{lost_bound}\\
+(8) & \lean{tables_sound}\\
+the rule & \lean{payers}, \lean{share}\\
+Lemma 11 & \lean{fresh_second}, \lean{U_length}, \lean{dead_U}, \lean{third_shape}, \lean{fourth_shape}\\
+gaps for $y=o$ & \lean{covers_listed}, \lean{covers_seven}, \lean{covers_live}, \lean{covers_repeat}, \lean{covers_dead}\\
+gaps for $y$ in $S$ & \lean{exchange_all}, \lean{exchange_many}\\
+(1) & \lean{fee_ineq}\\
 \end{tabular}\end{center}}
 
-We built all project modules from a fresh clone of the repository in an empty directory, with the prebuilt Mathlib cache. Comparator then accepted the statements with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild.
-The numbers in Section~1 and Figure~1 come from short exact programs and are not part of the Lean development. No step of the proof uses them.
+\textbf{Other checkers.} For version~1 of this paper Comparator accepted the statements for $q\ge5$ with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild. Comparator has not been run on the present version, on the proof for $q=4$ or on Theorem~2. These are checked by Lean's own kernel only.
 
-\parttitle{7}{Smaller lists}
+\Needspace{12\baselineskip}\textbf{Further claims in Lean.} The main project also checks the following.
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{center}\begin{tabular}{@{}l@{\hspace{6mm}}l@{}}
+Section 1: the trees do not embed, for every $q\ge3$ & \lean{no_embedding}\\
+Section 1: the six numbers for \word{01230} and \word{01210} & \lean{merging}\\
+Figure 2: the column \emph{words} & \lean{figure}\\
+Section 4: the example after Lemma~7 & \lean{four_periods}\\
+Section 5: starting from a given word, and equality there & \lean{Check.below}, \lean{Check.below_eq}\\
+Section 5: equality for adaptive lists & \lean{Check.trees_eq}\\
+Section 7:  Theorem~1 for $q\le2$ & \lean{adaptive_few}\\
+\end{tabular}\end{center}}
+
+\textbf{Not in Lean.} Theorem~3 has only the written proof given here. The searches in Section~1, for injections up to length $5$, for the numbers $96$ and $115$, and for the minima with four letters, come from short exact programs. The proofs do not use them. The deficits in Figure~2 are differences of the checked numbers, and its column $W_{5-r}$ comes from the same programs. The examples in Section~7 that show that Theorem~2 fails for $q\le2$ have only the hand proof given there.
+
+\textbf{Changes.} Version~1 proved Theorems~1 and~2 for $q\ge5$, and only Theorem~1 was in Lean. New in version~2 are the case $q=4$ in Section~7, Lean proofs of Theorem~2 and of the further claims above, Theorem~3, equality for adaptive lists, and the remark on starting from a given word. No statement of version~1 has been withdrawn.
+
+\parttitle{7}{Four letters, and smaller lists}
 \begin{center}\small\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}l@{\hspace{8mm}}l@{\hspace{8mm}}l@{}}
 \textcolor{jade}{\sffamily\bfseries list size} & \textcolor{jade}{\sffamily\bfseries constant lists minimal?} & \textcolor{jade}{\sffamily\bfseries method}\\[2pt]
-$q=3$ & yes, checked in Lean~[3] & fees and a finite certificate\\
-$q=4$ & not settled here; true up to length 13~[3] & \\
+$q=3$ & yes, checked in Lean~\cite{3} & fees and a finite certificate\\
+$q=4$ & yes, checked in Lean (Theorem 1) & fees and a finite table of constants\\ 
 $q\ge5$ & yes, checked in Lean (Theorem 1) & fees, no table\\
 \end{tabular}\end{center}
 
-For $q=4$ the proof does not extend as it stands. Any $\lam$ in Lemma~3 must satisfy $\lam^{12}\ge1/W_{12}=1/151152$, so $\lam\ge0.37$, and a single prescribed letter costs $\frac13$.
-The factor in Lemma~6(a) is then negative, and in Lemma~6(e) only one letter $x$ is left. Lemma~7 holds for every alphabet.
 
-For $q\le2$ there is nothing to prove once $n\ge4$, since $T_2(n)=0$, and $n\le3$ is immediate.
+\subsection*{Four letters: what changes}
+Now $q=4$. Lemmas~2, 7 and~8 and the accounting (2) hold as before, except that Lemma~2 needs the first part of Lemma~5, which we prove again below. The estimates of Sections~3 to~5 are too weak. A prescribed letter costs $\frac13$ instead of $\frac14$, and $W_{k-1}/W_k$ is about $0.382$.
+Three changes repair this. The cost of $w$ is taken to be its actual potential $F_{n-|w|}(S_4(w))$ instead of $W_{n-|w|}$. The numbers $F_k(h)/W_k$ are enclosed by a finite table that holds for all $k$. And a cost may be split, or go to a third edge.
 
-Two further questions remain. Among lists fixed in advance, only constant lists attain the minimum, for $q=3$ by~[3,~\S12] and for $q\ge5$ by Theorem~2. We have no description of all adaptive lists that attain it. And we do not know
-whether constant lists are extremal for other avoidance problems on words, for example for cubes with lists of two letters, where infinite words are known to exist~[7].
+Let $\alpha=0.3797$ and $\beta=0.3845$. We use a list of $123$ words $w$ with a constant $\mathrm{hi}(w)$ and $761$ words with a constant $\mathrm{lo}(w)$, and claim
+\begin{equation}
+\begin{gathered}
+ \alpha\,W_k\le W_{k-1}\ \ (k\ge9),\qquad W_{k-1}\le\beta\,W_k\ \ (k\ge1),\\
+ \mathrm{lo}(w)\,W_k\le F_k(w)\ \ (k\ge0),\qquad F_k(h)\le\mathrm{hi}(w)\,W_k\ \ (k\ge10)
+\end{gathered}\tag{8}
+\end{equation}
+for the words $w$ of the lists and every square-free $h$ that ends in $w$.
 
-\Needspace{8\baselineskip}
-\vspace{9pt}\hairline\vspace{8pt}
-\orient{REFERENCES}
-{\small
-\entry{1}{Matthieu Rosenfeld. \href{https://arxiv.org/abs/2611.26768}{\emph{Avoiding squares over words with lists of size three}}. arXiv:2611.26768 (2026).}
-\entry{2}{Matthieu Rosenfeld. \href{https://arxiv.org/abs/2104.09965}{\emph{Avoiding squares over words with lists of size three amongst four symbols}}.
+\stmt{LEMMA 10 (IDENTITY)}
+Let $h$ be square-free with last letter $\ell$, and let $K(h)$ be the set of words $p$ for which $\ell p$ is square-free, $hp$ is not, and no proper prefix of $p$ has this property. Then
+$F_k(h)=W_k-\sum_{p\in K(h)}F_{k-|p|}(\ell p)$.
+\pf Among the $W_k$ words $v$ with $\ell v$ square-free, those with a square in $hv$ have exactly one prefix in $K(h)$, and the rest of $v$ continues $\ell p$. \sq
+
+\vspace{4pt}
+If $|p|=1$, the term is $\frac13W_k$ for $k\ge1$, by symmetry. Leaving out some $p$ gives an upper bound for $F_k(h)$. For a lower bound we list all $p$ with $|p|\le M$. If $k\le M$, no other $p$ contributes. Otherwise the longer ones cost at most
+\begin{equation}
+ \Bigl(\,\sum_{m\ge0}\ \sum_{a\ge1,\,2m+a+1>M}\beta^{m+a+1}+|h|\,\beta^{M+1}\Bigr)W_k. \tag{9}
+\end{equation}
+Indeed, if $\ell$ lies in the first half $s\ell g$ of the square, then $p=g\,s\,\ell\,g$ with $s$ a nonempty suffix of what precedes $\ell$. For given $|g|=m$ and $|s|=a$, deleting the first $m+a$ letters of $v$ leaves a square-free word of $k-m-a$ letters that begins with $\ell$, so there are at most $W_{k-m-a-1}$ such $v$. If $\ell$ lies in the second half, $p$ is
+determined by the place of the earlier $\ell$.
+
+\textbf{Proof of (8).} We use induction on $k$. Lemma~10, with (8) for smaller lengths, turns each inequality for $\mathrm{lo}(w)$ and $\mathrm{hi}(w)$ into one inequality between the constants. For the ratio, read words backwards: every word with first letter $a$ extends in three ways to a word without the square $aa$, and
+\[ W_{k+1}=3W_k-\sum_{P\ge2}\ \sum_{\pi}F_{k+2-2P}(\pi), \]
+where $\pi$ runs over the reversed square-free words of length $2P-1$ with period $P$ and a fixed first letter. No extension is counted for two periods $P_1<P_2$: if $P_2\ge2P_1$, the short square occurs already in the first half of the long one, and otherwise the word before the extension has a square of period $P_2-P_1$. Deleting the first $P-1$ letters loses nothing, so period $P$ costs at most $W_{k+1-P}$, and the terms with $P\ge10$ are together at most
+$\beta^9W_k/(1-\beta)$. The exact values $W_0,\dots,W_{10}$ start the induction, and separate upper bounds, from a recursion that keeps the last nine letters, replace $\mathrm{hi}$ below length $10$. \sq
+
+\subsection*{Four letters: the rule}
+Let $u\to uz$ be the first payer of $w=uzYBzY$, with $S=S_3(u)$, $r$ and $\delta$ as in Lemma~8, and $S=D\,b\,S'$ as before. Now $S'$ is a square-free word on two letters, so $S'=xy$ or $xyx$. The second payer $v\to vt$, $v=uzYZ$ and $i=|Z|$ are also as before. Put $U=S_3(v)$.
+Two words have the same \emph{type} if they agree up to renaming; types are written with \word0, \word1, \word2. The only dead type with fewer than $11$ letters is \word{0102010}.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}r@{\hspace{3mm}}l@{\hspace{4mm}}l@{\hspace{4mm}}l@{}}
+&\textcolor{jade}{\sffamily\bfseries word $S$} & \textcolor{jade}{\sffamily\bfseries condition} & \textcolor{jade}{\sffamily\bfseries who pays}\\
+\hline
+1 & type \word{0121} & $r=\delta=0$ & first and second, half each\\
+2 & not dead, $|S|\ge5$ & $r=\delta=0$ & second\\
+3 & as 2, $|S|\ge10$, one $y$ can follow & $r+\delta\le1$ & second\\
+4 & dead, $|S|\ge11$ & $r+\delta\le4$, $U$ not dead & second\\
+5 & dead, $|S|\ge11$ & $r+\delta\le4$, $U$ dead, $\delta=i+1$ & the edge after the second\\
+6 & \word{0102010} & $r+\delta\le4$, $YZ=bz$, $t=o$, $\delta=i$ & two edges after the second\\
+7 & \word{0102010} & other $r+\delta\le4$ & second $\theta$, first $1-\theta$\\
+8 & all other cases & & first\\
+\end{tabular}\end{center}
+If $U$ is dead in row 7, the first payer pays everything, that is $\theta=0$. Otherwise $\theta\in\{0,\frac1{64},\dots,1\}$ is read from a table; it depends on $Y$, $\delta$, $t$ and the last four letters $C$ before $oS$ (all of them, if there are fewer).
+
+\stmt{LEMMA 11}
+\entry{a}{The second payer is fresh, and the first payer is the last fresh edge before it.}
+\entry{b}{If $r+\delta\le4$, then $|U|\le8$. If in addition $U$ is dead, then $U=xyx\,z\,xyx$ and $S'=YZ=xyx$. A second payer that pays anything has $r+\delta\le4$ and $U$ not dead.}
+\entry{c}{The edges in rows 5 and 6 of the table are fresh, and lie strictly above $w$. In row 5 the word $S_3$ before the edge has type \word{0102}, in row 6 type \word{012}.}
+\pf (a) $YZ$ uses only letters of $Sz$, so $S_4$ stays $Sz\cdots$ until $t$.
+
+(b) We have $|YZ|=r+i\le r+\delta\le4$. The word $U$ is a suffix of $SzYZ$ that misses one of the four letters. If it does not reach back to the first $z$, it has at most four letters. Otherwise $U=T\,z\,YZ$ with $T$ a suffix of $S'$, so $|U|\le3+1+4$.
+A dead word with at most eight letters has type \word{0102010}. Then $|T|+|YZ|=6$, so $|T|$ is $2$ or $3$. If $|T|=2$, then $z$ would be the third letter of \word{0102010} and occur in $T$. So $|T|=3$, $T=S'$, and the pattern gives $YZ=S'$. The last sentence is the rule: in rows 1 to 3, $|YZ|\le1$, so $|U|\le5$ and $U$ is not dead; rows 4 and 7 ask for it.
+
+(c) \emph{Row 5.} Here $r+i=3$. As $\delta=i+1$, the first $X$ begins $Z\,t\,o\,S$, so $o$ follows $t$ in the second copy. The history before it ends with $b\,xyx\,z\,xyx\,t$. Its last four different letters are $x,y,z,t$, and $o$ is none of them: it is not in $Sz$, and $o\ne t$ because they are adjacent. The letter absent longest is $z$, so $S_3=xyxt$.
+\emph{Row 6.} As $\delta=i$, the letter $t=o$ is the one before $S$, so $o\,S$ follows, that is $o,\word0,\word1$ in the letters of the type. The \word0 is not fresh, since the last four different letters before it are \word0$,z,\,$\word2$,o$. Before the \word1 the history ends with \word2$\,z\,o\,$\word0. These are four different letters, so \word1 is fresh and $S_3=z\,o\,\word0$. In both rows $X$ is longer than the part used. \sq
+
+\vspace{4pt}
+\textbf{What an edge receives.} By (a) and (c) all words for which an edge is second payer share $u$, $z$, $S$ and $YZ$. If $j'$ letters are to come after $vt$, then
+\begin{equation}
+ n-|w|=j'-|U|-e,\qquad e=|X|-(i+1)-|U|\ \ge\ |D|+1+\delta-2i, \tag{10}
+\end{equation}
+and the cost is at most $\mathrm{hi}\cdot W_{j'-|U|-e}$, where $\mathrm{hi}$ belongs to the last letters of $SzY$. For each type of $U$ and each class of $S$ the program lists the exponents from (10). Here $|D|=|S|-|S'|-1$, so $|D|\ge4-|S'|$ in row~2, $|D|\ge9-|S'|$ in row~3 and $|D|\ge7$ in row~4. Where only this lower bound is known, we use that a larger exponent gives no larger bound: going from $e$ to $e+1$ multiplies the bound by at most $\beta/0.83<1$, because all bounds used for $F_k(\word{012})/W_k$ lie between $0.83$ and $1$. Every three-letter ending is bounded by $\mathrm{hi}(\word{012})$; that $\mathrm{hi}(\word{010})\le\mathrm{hi}(\word{012})$ is checked.
+
+\emph{Type \word{0121}, half a cost.} Only $r=\delta=0$ is shared, so the second payer receives half of one cost, with $e=1$. Its $U$ has type \word{0102}.
+
+\emph{Row 5.} The edge receives at most one cost, with exponent at least $8$. The pairs $(r,\delta)=(3,1),(2,2),(1,3),(0,4)$ all have $|X|=|S|+6$. So the words $w$ lie on one path, and only the shortest has a square-free parent. After the edge $|S|+1+r$ letters of $w$ remain, so the exponent is $|S|+r-3\ge8$.
+The edge could also be the second payer for the fresh edge $v\to vt$. But there $S_3(v)=U$ has $7$ letters, and for $\delta\le4$ the second copy would begin with one of the last $8$ letters of $S$, not with $o$. Since $|S|\ge11$, this does not happen.
+
+\emph{Row 6.} The fresh edge before this one is $v\to vt$, with $S_3(v)$ of type \word{0121}. That edge gives away only half of the cost with $r=\delta=0$, and it gives it to the next edge, not to this one. The three pairs $(r,i)$ with $r+i=2$ all have $|X|=|S|+4$, so at most one of these costs arrives, as in row~5. Its exponent is $5-i\ge3$. The program adds the larger amount for the exponents $3,4,4,5,5$ to the fee of an edge with $S_3$ of type \word{012}.
+
+\textbf{What a first payer keeps.} The words $Y$ of length $r$ continue $Sz$, so $\sum_{|Y|=r}F_k(SzY)=F_{k+r}(Sz)$. With $j$ letters to come, all costs with given $(r,\delta)$ together are at most $F_{j-|S|-r-\delta-2}(Sz)$. So those with $r+\delta\ge\kappa$ are at most
+\begin{equation}
+ \sum_{m\ge\kappa}(m+1)\,F_{j-|S|-2-m}(Sz). \tag{11}
+\end{equation}
+For type \word{0121} we subtract half of $\mathrm{lo}\cdot W_{j-6}$, a lower bound for the one cost that is shared. For type \word{0102010} we take $\kappa=5$ and add the parts $1-\theta$ of the listed costs.
+For a dead $S$ with $|S|\ge11$ we take $\kappa=5$ and add the words with $U$ dead and $\delta\ne i+1$. In these $r+i=3$ and $i\le\delta\le4-r=i+1$, hence $\delta=i$, and the cost is at most $\mathrm{hi}\cdot W_{j-|S|-r-5}$ with $r=3,2,1,0$. If $r\le2$, then $Z$ is a nonempty suffix of $S$ and the first $X$ begins with $Z\,o\,S$. So these three occur only if $S_4(u)$ ends with $ZoS$.
+
+\textbf{The fee.} For $|S|\le8$ and $S$ not dead, the fee is at most what the edge keeps as first payer, plus the largest amount it receives; for type \word{012} the amount from row~6 is added. An edge with $|S|\ge9$ or with $S$ dead receives nothing, by Lemma~11(b) and (c).
+
+\subsection*{Four letters: the gaps}
+\textbf{The letter $y=o$.} If $Soc$ is square-free and $S_4(u)oc$ is not, then the gap in (1) is at least $F_{j-|c|}(Soc)$. For words $c$ of which none begins another, these numbers add up.
+\entry{1}{$S$ not dead, $|S|\le9$: a list of such $c$ for each type.}
+\entry{2}{$S$ not dead, $|S|\ge10$: for each letter $y$ with $Sy$ square-free take $c=Syo$, as in Lemma~6(d).}
+\entry{3}{$S$ dead, $|S|\ge11$: take $c=E\,o\,S\,o\,E$ for the square-free words $E$ over the letters of $S$ with $|E|\le3$ that do not begin with the first letter of $S$ and are not a suffix of $S$. Here $(oSoE)^2$ is a square. The word $SoEoSoE$ is square-free: a square contains an $o$, and matches it with another
+at distance $|E|+1$, $|S|+1$ or $|S|+|E|+2$. The first makes $E$ a suffix of $S$ or gives $E$ and $S$ the same first letter, and the third is too long. The second also gives them the same first letter, or the half ends with its $o$ and contains the first $o$, which would be matched with a letter of $S$. The place of the first $o$ in $c$ shows that no $c$ begins another. After $c$ the letter $o$ is not allowed, which is used in the bound.}
+\entry{4}{$S$ dead, $|S|\ge11$, and $S_4(u)$ ends with $ZoS$, where $S=CZ$ and $1\le|Z|\le3$: take $c=Co$. Now $ZoSoC=(ZoC)^2$, and $SoCo$ is square-free, since otherwise $S$ would have period $|Z|$ and contain a square.}
+\entry{5}{$S$ of type \word{0102010}: a list of $c$ for each context $C$. There are $884$ contexts.}
+
+In 2, 3 and 4 only the last $n$ letters of $Soc$ are known, with $n=10$, $10+|E|$ and $9$. Squares that begin further left cost at most $\beta^{n+1}/(1-\beta)^2$ if their first half contains the last letter. Otherwise let $P$ be the period and $s$ the number of letters of the second half that lie in $Soc$ before its last letter; the square prescribes $P-1-s$ letters.
+In 2 the only earlier $o$ in $Soc$ is $|S|+2$ places back, and the letters before the two $o$'s differ. So $s=0$ and $|S|+1\ge11$ letters are prescribed.
+In 3, if these $s$ letters contain an $o$, then $P=|S|+1$, which is impossible, or $P=|S|+|E|+2$, which prescribes $o$ next and is excluded already. Otherwise $s\le|E|-1$. As the square begins before the known letters, $P+s\ge10+|E|$, so $P\ge11$ and at least $P-|E|$ letters are prescribed. Different periods differ by at least $2$, so these squares cost at most $\beta^{11-|E|}W/(1-\beta^2)$, with the $W$ of the term.
+In 4 write $S=CZ$. The earlier $o$ is $|C|+1$ places back, and $s\le|Z|-1$, since otherwise $S$ contains $ZZ$. So at least $|S|-2|Z|+1\ge6$ letters are prescribed.
+
+\textbf{A letter $y$ of $S$.} If $Sy$ is not square-free, the gap is $F_j(So)$ at least. Otherwise exchange $o$ and $y$ as in Lemma~5. Dividing by shortest prefixes as in Lemma~10, we see that the gap is
+\[ \sum_{p}F_{j-|p|}(So\,\sigma(p))-\sum_{p'}F_{j-|p'|}(Sy\,\sigma(p')), \]
+where $p\in K(Sy)$ with $So\,\sigma(p)$ square-free, and $p'\in K(So)$ with $Sy\,\sigma(p')$ square-free. We may leave out terms of the first sum. In the second sum the last letter $o$ is new, so it lies in the first half $s\,o\,g$ of the square, and $s$ contains $y$, since otherwise $Sy\,\sigma(p')$ would contain a square. This bounds the terms with $|p'|>11$ as in (9). For $|S|\ge9$ let $V$ be the last nine letters of $S$. Then $F_j(Sy)\le F_j(Vy)$ and $F_j(So)\ge F_j(Vo)-\beta^{11}W_j/(1-\beta)^2$, so the formula for $V$ suffices; the program subtracts a little more. The fee is at most $0.4\,W_{j-|S|}$; this is checked.
+
+The first part of Lemma~5 is the case without a fee. For $j\le9$ it is an exact count: $F_j(So)$ depends only on the last $j-1$ letters of $S$, and $F_j(Sy)$ does not decrease when $S$ is shortened, so $|S|\le\max(j,3)$ suffices. If $y$ does not occur in the shortened $S$, both numbers are equal. For $j\ge10$ the displayed formula gives it, also when $S$ has only one or two different letters.
+
+\subsection*{Four letters: what the computer checks}
+Every statement above has the form ``fee at most gap'' for one type and one length. Divide it by $W_k$, with $k=j-|S|$ (and $k=j$ if $y\in S$), and use (8). Then it is an inequality between the constants, powers of $\alpha$ and $\beta$, and finitely many exact values for small $k$. From $k=39$ on, all indices that occur are so large that no exact value is used. The inequality is then the same for all $k$.
+So it suffices to check $k=0,\dots,39$. The indices $k+a$ with $a>0$ that occur in entries 1, 4 and 5 cause no circle, because (8) is proved first and for all $k$.
+
+A program of about $350$ lines, \texttt{scripts/four-letters/q4relaxed.py} in the repository, checks (8) and all these inequalities in integer arithmetic with denominator $10^9$, rounded in the safe direction. The smallest margins for large $k$, in units of $W_k$ (for $y\in S$ in units of $W_j$), are:
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l@{\hspace{8mm}}r@{\hspace{14mm}}l@{\hspace{8mm}}r@{}}
+ratio in (8) & $0.0003$ & $S$ dead, $|S|\ge11$ & $0.0027$\\
+$S$ not dead, $|S|\le9$ & $0.0006$ & type \word{0102010}, first payer & $0.0010$\\
+$S$ not dead, $|S|\ge10$ & $0.0042$ & type \word{0102010}, second payer & $0.0006$\\
+a letter $y$ of $S$ & $0.0009$ & type \word{0102010}, row 6 & $0.029$\\
+\end{tabular}\end{center}
+The last entry is the amount set aside for row~6 minus the sum of all three costs. The constants $\mathrm{hi}$ and $\mathrm{lo}$ are chosen with almost no margin. Of the other margins, some are smaller for small $k$, down to $0.00001$ at $k=11$, and a few exact cases with $k\le3$ are equalities.
+
+For $j<|S|$ there is no fee, and (1) is the first part of Lemma~5 together with $F_j(oSo)\le F_j(So)$. So (1) holds at every fresh edge, and Theorem~1 holds for $q=4$.
+
+\subsection*{One or two letters, and open questions}
+
+
+Theorem~1 is also true for $q\le2$, for a simple reason. A word of at most three letters is square-free if no two neighbours are equal. With two letters on offer, one of them always differs from the last, so there are at least $2=T_2(n)$ such words for $1\le n\le3$. For $n\ge4$ we have $T_2(n)=0$. For $q=1$, $T_1(n)=0$ once $n\ge2$. Theorem~2 is false here: for $q=2$ the lists $\{0,1\}$, four times, and then $\{0,2\}$ admit no square-free word, and $T_2(5)=0$. For $q=1$ take the lists $\{0\},\{0\},\{1\}$.
+
+Two further questions remain. Among lists fixed in advance, only constant lists attain the minimum, for $q=3$ by~\cite[\S12]{3} and for $q\ge4$ by Theorem~2. We have no description of all adaptive lists that attain it. And we do not know
+whether constant lists are extremal for other avoidance problems on words, for example for cubes with lists of two letters, where infinite words are known to exist~\cite{7}.
+
+\references
+\bibentry{1}{Matthieu Rosenfeld, \href{https://arxiv.org/abs/2611.26768}{\emph{Avoiding squares over words with lists of size three}}, arXiv:2611.26768 (2026).}
+\bibentry{2}{Matthieu Rosenfeld, \href{https://arxiv.org/abs/2104.09965}{\emph{Avoiding squares over words with lists of size three amongst four symbols}},
 Math.\ Comp.\ \textbf{91} (2022), 2489--2500. Section numbers refer to arXiv:2104.09965v2.}
-\entry{3}{Sinity. \href{https://hexagonmath.org/2612.05606}{\emph{Square-free words from adaptive lists}}. Hexagon 2612.05606 (2026).}
-\entry{4}{David R. Wood. \href{https://arxiv.org/abs/2009.02001}{\emph{Nonrepetitive graph colouring}}. Electron.\ J.\ Combin., Dynamic Survey DS24 (2021). Numbering as in arXiv:2009.02001.}
-\entry{5}{Meiqiao Zhang and Fengming Dong. \href{https://arxiv.org/abs/2609.08540}{\emph{When chromatic polynomials coincide with list-color functions: a threshold linear in the maximum degree}}.
+\bibentry{3}{Sinity, \href{https://hexagonmath.org/2612.05606}{\emph{Square-free words from adaptive lists}}, Hexagon 2612.05606 (2026).}
+\bibentry{4}{David R. Wood, \href{https://arxiv.org/abs/2009.02001}{\emph{Nonrepetitive graph colouring}}, Electron.\ J.\ Combin., Dynamic Survey DS24 (2021). Numbering as in arXiv:2009.02001.}
+\bibentry{5}{Meiqiao Zhang and Fengming Dong, \href{https://arxiv.org/abs/2609.08540}{\emph{When chromatic polynomials coincide with list-color functions: a threshold linear in the maximum degree}},
 arXiv:2609.08540 (2026). The bound is stated for $\Delta(G)\ge3$; the paper also describes the earlier results of Donner, Thomassen, and Wang, Qian and Yan.}
-\entry{6}{Meiqiao Zhang and Fengming Dong. \href{https://arxiv.org/abs/2608.19773}{\emph{Non-persistence of equality between chromatic polynomials and list-color functions}}.
+\bibentry{6}{Meiqiao Zhang and Fengming Dong, \href{https://arxiv.org/abs/2608.19773}{\emph{Non-persistence of equality between chromatic polynomials and list-color functions}},
 arXiv:2608.19773 (2026).}
-\entry{7}{Vuong Bui and Matthieu Rosenfeld. \href{https://arxiv.org/abs/2512.03670}{\emph{There exist infinite cube-free words over any sequence of binary alphabets}}.
-arXiv:2512.03670 (2025).}}
+\bibentry{7}{Vuong Bui and Matthieu Rosenfeld, \href{https://arxiv.org/abs/2512.03670}{\emph{There exist infinite cube-free words over any sequence of binary alphabets}},
+arXiv:2512.03670 (2025).}
 
-\vfill
-\hairline\vspace{8pt}
-{\small\sffamily\color{muted}\bd{Provenance.} Sinity selected and directed this research project. Claude agents (Anthropic, Opus 5.6) found the arguments, reviewed them, formalized Theorem~1 in Lean and wrote this
-paper. The idea of fees comes from~[3], whose provenance names the other models involved. Gemini 4 Neon (Google) audited two earlier written proofs, for $q\ge6$ and for $q=5$, and judged both sound; those audits do not cover the text given here. No human mathematical review is claimed.}
-\label{lastpage}
+\provenance{Sinity selected and directed this research project. Claude agents (Anthropic, Opus 5.6) found the arguments, reviewed them, formalized the theorems in Lean and wrote this
+paper. The idea of fees comes from~\cite{3}, whose provenance names the other models involved. Gemini 4 Neon (Google) audited two earlier written proofs, for $q\ge6$ and for $q=5$, and judged both sound; those audits do not cover the text given here. No human mathematical review is claimed.}
 \end{document}

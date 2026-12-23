@@ -4,7 +4,7 @@ project:
   name: "Square-free words from large lists"
   description: >-
     A word is square-free if it has no two equal adjacent nonempty blocks. Let
-    q be at least 5. In a rooted tree of depth n let every vertex at depth less
+    q be at least 4. In a rooted tree of depth n let every vertex at depth less
     than n have q children, joined to it by edges with distinct letters. Then
     at least as many root-to-leaf paths spell square-free words as there are
     square-free words of length n over q letters. The same bound holds for
@@ -12,14 +12,16 @@ project:
     letters. For every q, offering the same q letters at every vertex gives
     equality. The proof compares each vertex with the constant tree through its
     last q different letters, and pays for the squares this comparison misses
-    with fees on edges that write a new letter. It uses no finite certificate.
+    with fees on edges that write a new letter. For q >= 5 it uses no finite
+    certificate; for q = 4 it uses a finite table of constants, checked by the
+    kernel.
   authors: ["Sinity"]
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"
 related_formalizations:
   - id: "https://github.com/Sinity/square-free-lists/tree/f45d38a5aedaa6fcc6b747e97ed5f9819212f3a0"
     relationship: adapts
-    note: "The case q = 3, with a finite certificate. The definitions SquareFree, listCount, continuations and countFrom are taken from it, and wordCount q replaces ternaryCount. The proof here is separate and covers q >= 5."
+    note: "The case q = 3, with a finite certificate. The definitions SquareFree, listCount, continuations and countFrom are taken from it, and wordCount q replaces ternaryCount. The proof here is separate and covers q >= 4."
 classification:
   arxiv: ["math.CO", "cs.FL", "cs.DM"]
   msc2020: ["68R15", "05A16", "68V15"]
@@ -29,7 +31,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06026"
-    note: "The paper of this project, also in paper/. Its Theorem 1 and the equality for constant lists are formalized here; its Theorem 2 is not."
+    note: "The paper of this project, also in paper/. Its Theorem 1, the equality for constant lists and Theorem 2 are formalized here; its Theorem 3 is not."
   - title: "Avoiding squares over words with lists of size three"
     authors: ["Matthieu Rosenfeld"]
     type: paper
@@ -50,11 +52,12 @@ sources:
     note: "The case q = 3; source of the idea of fees on fresh letters and of the conjecture for all q >= 3."
 status:
   scope: >-
-    The three theorems in comparator.json: trees and fixed_lists for q >= 5,
-    and equality for constant lists for every q. Not covered: q = 4, the
-    uniqueness of constant lists as minimizers for q >= 5, and the numbers in
-    Section 1 and Figure 1 of the paper, which come from the programs in
-    scripts/ and are not used in the proof.
+    The main project proves the six theorems in comparator.json: trees,
+    fixed_lists and below for q >= 5, and three theorems on equality. The
+    folder lean-4.33 has more projects, for Lean 4.33.1: trees and
+    fixed_lists for q >= 4, and Theorem 2 of the paper for q >= 4. Not covered: Theorem 3 of the paper
+    and some numbers in Section 1, which come from the programs in scripts/ and
+    are not used in the proof.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -67,7 +70,7 @@ automation:
         Claude Opus 5.6 agents found the argument, reviewed it, wrote the Lean
         proof, the programs and the paper. Gemini 4 Neon audited two earlier
         written proofs, for q >= 6 and q = 5, not the present text.
-      prompting_notes: "Prove that constant lists minimize the number of square-free words for lists of at least five letters, and formalize the proof."
+      prompting_notes: "Prove that constant lists minimize the number of square-free words for lists of at least four letters, and formalize the proof."
   spend_usd: "Subscription usage, cost not separately measured."
   notes: >-
     Sinity directed the project. The idea of fees comes from the paper on
@@ -76,9 +79,7 @@ fidelity:
   divergences: >-
     Trees are given by a function from prefixes to finite sets of letters;
     vertices at depth less than n must offer exactly q letters. Paths are
-    lists. Theorem 2 of the paper (for lists fixed in advance, equality
-    holds only if all lists are equal) is not in Lean and not among the
-    selected theorems. The paper's written proof of Theorem 1 has the same
+    lists. The paper's written proof of Theorem 1 has the same
     steps and constants as the Lean proof but is not a transcription of it.
 review:
   status: agent-reviewed
@@ -97,6 +98,14 @@ alignment:
       status: proved
     - source: "paper, after Theorem 1, fixed lists"
       lean: "Check.fixed_lists"
+      module: "Check"
+      status: proved
+    - source: "paper, Section 5, starting from a given word"
+      lean: "Check.below"
+      module: "Check"
+      status: proved
+    - source: "paper, Section 5, equality for adaptive lists"
+      lean: "Check.trees_eq"
       module: "Check"
       status: proved
 acknowledgements: "Matthieu Rosenfeld, whose questions started this work, and the Lean and Mathlib communities."

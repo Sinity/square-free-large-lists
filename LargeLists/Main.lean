@@ -155,20 +155,13 @@ theorem Err_dec (hq : 1 ≤ Fintype.card β) {w : List α} (hw : w ∈ Err β ch
 
 local notation "qq" => Fintype.card β
 
-theorem countFrom_ge (hq : 5 ≤ Fintype.card β)
-    (hc : ∀ u : List α, u.length < n → (choices u).card = Fintype.card β) :
-    F ([] : List β) n ≤ countFrom choices [] n := by
-  have hgn : ∀ γ : Type, Good ([] : List γ) := fun γ => by
-    rw [good_iff]; rintro s p ⟨h, h', -⟩; simp at h'; omega
-  rcases isEmpty_or_nonempty α with hα | hα
-  · obtain rfl : n = 0 := by
-      by_contra hn
-      have h1 := hc [] (by simp; omega)
-      have h2 : choices [] = ∅ := eq_empty_of_isEmpty _
-      rw [h2, card_empty] at h1; omega
-    rw [F_zero, if_pos (hgn β)]
-    unfold countFrom continuations
-    rw [filter_singleton, if_pos (by simpa using hgn α)]; simp
+/-- The accounting, from depth `m` on. The words of length at most `m` are square-free and
+have at most `q` letters, so no edge above depth `m` is fresh and none has to pay. -/
+theorem account [Nonempty α] (hq : 5 ≤ Fintype.card β) {m : ℕ} (hm : m ≤ n)
+    (hc : ∀ u : List α, Path choices [] u → m ≤ u.length → u.length < n →
+      (choices u).card = Fintype.card β)
+    (htop : ∀ u : List α, Path choices [] u → u.length ≤ m → u.toFinset.card ≤ Fintype.card β) :
+    ∑ w ∈ valid choices m, (Pot β (n - m) w : ℝ) ≤ countFrom choices [] n := by
   set Ω := Err β choices n with hΩ
   -- choose for every charged word its decomposition and both possible payers
   have hd : ∀ w ∈ Ω, ∃ u z Y B, Dec qq w u z Y B := fun w hw => by
@@ -181,19 +174,21 @@ theorem countFrom_ge (hq : 5 ≤ Fintype.card β)
     if Short qq (u w) (Y w) (B w) then v' w ++ [x w] else u w ++ [z w]
   let fee : List α → ℝ := fun v => ∑ w ∈ Ω.filter (fun w => pay w = v), cost β n w
   have hfee0 : ∀ v, 0 ≤ fee v := fun v => sum_nonneg fun w _ => cost_nonneg n w
-  have hpay : ∀ w ∈ Ω, ∃ t c r, pay w = t ++ [c] ∧ w = pay w ++ r ∧ r ≠ [] := by
+  have hpay : ∀ w ∈ Ω, ∃ t c r, pay w = t ++ [c] ∧ w = pay w ++ r ∧ r ≠ [] ∧ Fresh qq t c := by
     intro w hw
     by_cases h : Short qq (u w) (Y w) (B w)
-    · refine ⟨v' w, x w, R w, by simp only [pay]; rw [if_pos h], by
-        simp only [pay]; rw [if_pos h]; exact hwR w hw, ?_⟩
+    · refine ⟨v' w, x w, R w, by simp only [pay]; rw [ite_eq_left h], by
+        simp only [pay]; rw [ite_eq_left h]; exact hwR w hw, ?_,
+        (hS w hw).fresh (by omega) (hD w hw)⟩
       intro hR
       have h1 := congrArg List.length (hS w hw).split
       have h2 := (hS w hw).len
       rw [hR] at h1
       simp only [List.length_append, List.length_cons, List.length_nil] at h1
       omega
-    · refine ⟨u w, z w, Y w ++ B w ++ z w :: Y w, by simp only [pay]; rw [if_neg h], ?_, by simp⟩
-      simp only [pay]; rw [if_neg h]
+    · refine ⟨u w, z w, Y w ++ B w ++ z w :: Y w, by simp only [pay]; rw [ite_eq_right h], ?_, by simp,
+        (hD w hw).fresh⟩
+      simp only [pay]; rw [ite_eq_right h]
       conv_lhs => rw [(hD w hw).eq]
       simp
   have hgu : ∀ w ∈ Ω, Good (u w) := by
@@ -216,7 +211,7 @@ theorem countFrom_ge (hq : 5 ≤ Fintype.card β)
       obtain ⟨h3, h4⟩ := mem_filter.mp hw
       obtain ⟨h5, h6⟩ := mem_filter.mp h3
       simp only [pay] at h6
-      rw [if_pos h4] at h6
+      rw [ite_eq_left h4] at h6
       obtain ⟨h7, h8⟩ := List.append_inj' h6 rfl
       exact ⟨h5, h4, h7, (List.cons.inj h8).1⟩
     have h1 : ∀ w ∈ Ω₁, w ∈ Ω ∧ ¬ Short qq (u w) (Y w) (B w) ∧ u w = u₀ ∧ z w = c := by
@@ -224,7 +219,7 @@ theorem countFrom_ge (hq : 5 ≤ Fintype.card β)
       obtain ⟨h3, h4⟩ := mem_filter.mp hw
       obtain ⟨h5, h6⟩ := mem_filter.mp h3
       simp only [pay] at h6
-      rw [if_neg h4] at h6
+      rw [ite_eq_right h4] at h6
       obtain ⟨h7, h8⟩ := List.append_inj' h6 rfl
       exact ⟨h5, h4, h7, (List.cons.inj h8).1⟩
     constructor
@@ -388,16 +383,16 @@ theorem countFrom_ge (hq : 5 ≤ Fintype.card β)
         exact Or.inl ⟨T, z w₀, Y w₀ ++ Z w₀, t1, t2, t3, hx⟩
   -- one level
   let Φ : ℕ → ℝ := fun d => ∑ w ∈ valid choices d, (Pot β (n-d) w : ℝ)
-  have hstep : ∀ d < n, Φ d ≤ Φ (d+1) + ∑ w ∈ Ω.filter (fun w => w.length = d+1), cost β n w -
+  have hstep : ∀ d, m ≤ d → d < n → Φ d ≤ Φ (d+1) + ∑ w ∈ Ω.filter (fun w => w.length = d+1), cost β n w -
       ∑ v ∈ valid choices (d+1), fee v := by
-    intro d hdn
+    intro d hmd hdn
     have s1 : Φ d ≤ ∑ v ∈ valid choices d, ∑ c ∈ choices v,
         ((Pot β (n-(d+1)) (v ++ [c]) : ℝ) - fee (v ++ [c])) := by
       apply sum_le_sum
       intro v hv
       obtain ⟨h1, h2⟩ := mem_filter.mp hv
-      have h3 := (mem_nodes.mp h1).1
-      have h4 := vertex hq h2 (choices v) (hc v (by omega)) (n-(d+1)) (fun c => fee (v ++ [c]))
+      obtain ⟨h3, h3'⟩ := mem_nodes.mp h1
+      have h4 := vertex hq h2 (choices v) (hc v h3' (by omega) (by omega)) (n-(d+1)) (fun c => fee (v ++ [c]))
         (fun c => (hedge v c).1) (fun c hf => by
           have := (hedge v c).2 hf
           rwa [h3] at this)
@@ -448,31 +443,38 @@ theorem countFrom_ge (hq : 5 ≤ Fintype.card β)
             · intro w _ _; exact cost_nonneg n w
     simp only [Φ]
     linarith
-  have hsum : ∀ m ≤ n, Φ 0 ≤ Φ m + ∑ d ∈ range m, ∑ w ∈ Ω.filter (fun w => w.length = d+1), cost β n w -
-      ∑ d ∈ range m, ∑ v ∈ valid choices (d+1), fee v := by
-    intro m
-    induction m with
-    | zero => intro _; simp
-    | succ m ih =>
-      intro hm
+  have hsum : ∀ i, m ≤ i → i ≤ n → Φ m ≤ Φ i +
+      ∑ d ∈ Ico m i, ∑ w ∈ Ω.filter (fun w => w.length = d+1), cost β n w -
+      ∑ d ∈ Ico m i, ∑ v ∈ valid choices (d+1), fee v := by
+    intro i hi
+    induction i, hi using Nat.le_induction with
+    | base => intro _; simp
+    | succ i hi ih =>
+      intro hin
       have h1 := ih (by omega)
-      have h2 := hstep m (by omega)
-      rw [sum_range_succ, sum_range_succ]
+      have h2 := hstep i hi (by omega)
+      rw [sum_Ico_succ_top hi, sum_Ico_succ_top hi]
       linarith
   -- all charges are paid
-  have hbal : ∑ d ∈ range n, ∑ w ∈ Ω.filter (fun w => w.length = d+1), cost β n w ≤
-      ∑ d ∈ range n, ∑ v ∈ valid choices (d+1), fee v := by
-    have hlenpay : ∀ w ∈ Ω, (pay w).length - 1 ∈ range n ∧ pay w ∈ valid choices ((pay w).length - 1 + 1) := by
+  have hbal : ∑ d ∈ Ico m n, ∑ w ∈ Ω.filter (fun w => w.length = d+1), cost β n w ≤
+      ∑ d ∈ Ico m n, ∑ v ∈ valid choices (d+1), fee v := by
+    have hlenpay : ∀ w ∈ Ω, (pay w).length - 1 ∈ Ico m n ∧ pay w ∈ valid choices ((pay w).length - 1 + 1) := by
       intro w hw
-      obtain ⟨t, c, r, h1, h2, h3⟩ := hpay w hw
+      obtain ⟨t, c, r, h1, h2, h3, hf⟩ := hpay w hw
       obtain ⟨h4, h5, h6, _⟩ := mem_Err.mp hw
       have h7 := congrArg List.length h1
       have h8 := congrArg List.length h2
       have h9 := List.length_pos_iff.mpr h3
       simp only [List.length_append, List.length_singleton] at h7 h8
-      refine ⟨mem_range.mpr (by omega), mem_filter.mpr ⟨mem_nodes.mpr ⟨by omega, h5.prefix h2⟩, ?_⟩⟩
+      have h10 : m < (pay w).length := by
+        by_contra! h
+        have := htop (pay w) (h5.prefix h2) h
+        rw [h1] at this
+        have := hf.lt_card
+        omega
+      refine ⟨mem_Ico.mpr (by omega), mem_filter.mpr ⟨mem_nodes.mpr ⟨by omega, h5.prefix h2⟩, ?_⟩⟩
       exact good_of_parent h6 h2 h3
-    have b1 : ∑ d ∈ range n, ∑ w ∈ Ω.filter (fun w => w.length = d+1), cost β n w ≤
+    have b1 : ∑ d ∈ Ico m n, ∑ w ∈ Ω.filter (fun w => w.length = d+1), cost β n w ≤
         ∑ w ∈ Ω, cost β n w := by
       rw [← sum_biUnion]
       · apply sum_le_sum_of_subset_of_nonneg
@@ -486,7 +488,7 @@ theorem countFrom_ge (hq : 5 ≤ Fintype.card β)
         have h1 := (mem_filter.mp h1).2
         have h2 := (mem_filter.mp h2).2
         omega
-    have b2 : ∑ d ∈ range n, ∑ v ∈ valid choices (d+1), fee v = ∑ w ∈ Ω, cost β n w := by
+    have b2 : ∑ d ∈ Ico m n, ∑ v ∈ valid choices (d+1), fee v = ∑ w ∈ Ω, cost β n w := by
       rw [← sum_biUnion]
       · apply sum_fiberwise_of_maps_to
         intro w hw
@@ -499,14 +501,7 @@ theorem countFrom_ge (hq : 5 ≤ Fintype.card β)
         have h2 := (mem_nodes.mp (mem_filter.mp h2).1).1
         omega
     rw [b2]; exact b1
-  have hfin := hsum n le_rfl
-  have h00 : Φ 0 = F ([] : List β) n := by
-    have : valid choices 0 = {[]} := by
-      unfold valid nodes continuations
-      rw [filter_singleton, if_pos (hgn α)]
-    simp only [Φ]
-    rw [this, sum_singleton, Nat.sub_zero, Pot_eq (s := []) (by simp [suf]) (e := naming β ([] : List α)) (by simp)]
-    simp
+  have hfin := hsum n hm le_rfl
   have hnn : Φ n ≤ countFrom choices [] n := by
     simp only [Φ, Nat.sub_self]
     calc _ ≤ ∑ w ∈ valid choices n, (1:ℝ) := by
@@ -517,8 +512,101 @@ theorem countFrom_ge (hq : 5 ≤ Fintype.card β)
       _ = _ := by
           rw [sum_const, nsmul_eq_mul, mul_one]
           simp only [countFrom, valid, nodes, List.nil_append]
-  have : (F ([] : List β) n : ℝ) ≤ countFrom choices [] n := by linarith
-  exact_mod_cast this
+  change Φ m ≤ _
+  linarith
+
+/-! ### Starting from a history -/
+
+/-- The tree in which only `h` can be written first. Below `h` it is the given one. -/
+noncomputable def below (h : List α) (choices : List α → Finset α) (u : List α) : Finset α :=
+  if u.length < h.length then (h[u.length]?).toFinset else choices u
+
+theorem path_below {h : List α} {u : List α} (hu : u.length ≤ h.length) :
+    Path (below h choices) [] u ↔ u <+: h := by
+  induction u using List.reverseRecOn with
+  | nil => simp [Path]
+  | append_singleton u c ih =>
+    rw [List.length_append, List.length_singleton] at hu
+    rw [path_snoc, ih (by omega), below, ite_eq_left (by omega), Option.mem_toFinset, Option.mem_def]
+    constructor
+    · rintro ⟨⟨t, rfl⟩, h2⟩
+      cases t with
+      | nil => simp at h2
+      | cons b t =>
+        simp only [List.length_append, List.length_cons, List.getElem?_append_right le_rfl,
+          Nat.sub_self, List.getElem?_cons_zero, Option.some.injEq] at h2
+        exact ⟨t, by simp [h2]⟩
+    · rintro ⟨t, rfl⟩
+      exact ⟨⟨c :: t, by simp⟩, by simp⟩
+
+/-- **Below a history.** If `h` is square-free and has at most `q` different letters, the tree
+below `h` has at least as many square-free words as one alphabet of `q` letters allows after `h`.
+The map `e` names the letters of `h` in that alphabet. -/
+theorem countFrom_ge (hq : 5 ≤ Fintype.card β) {h : List α} (hh : Good h) {e : α → β}
+    (he : ∀ a ∈ h, ∀ b ∈ h, e a = e b → a = b) (k : ℕ)
+    (hc : ∀ v : List α, v.length < k → (choices (h ++ v)).card = Fintype.card β) :
+    F (h.map e) k ≤ countFrom choices h k := by
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · rw [F_zero]
+    unfold countFrom continuations
+    rw [filter_singleton, List.append_nil, ite_eq_left hh]
+    split <;> simp
+  have : Nonempty α := by
+    have h1 := hc [] (by simpa using hk)
+    have h2 : (choices (h ++ [])).Nonempty := by
+      rw [← card_pos]
+      omega
+    exact ⟨h2.choose⟩
+  have hcard : h.toFinset.card ≤ Fintype.card β := by
+    rw [← card_image_of_injOn (f := e) (by
+      intro a ha b hb hab
+      exact he a (by simpa using ha) b (by simpa using hb) hab)]
+    exact card_le_univ _
+  have hroot {u : List α} (hu : Path (below h choices) [] u) (hl : h.length ≤ u.length) :
+      ∃ v, u = h ++ v := by
+    have h1 : u.take h.length <+: h := (path_below (by simp)).mp
+      (hu.prefix (List.take_append_drop h.length u).symm)
+    have h2 := h1.eq_of_length (by simp [hl])
+    exact ⟨u.drop h.length, by conv_lhs => rw [← List.take_append_drop h.length u, h2]⟩
+  have key := account (β := β) (choices := below h choices) (n := h.length + k) hq
+    (m := h.length) (by omega)
+    (by
+      intro u hu h1 h2
+      obtain ⟨v, rfl⟩ := hroot hu h1
+      rw [List.length_append] at h1 h2
+      rw [below, ite_eq_right (by rw [List.length_append]; omega)]
+      exact hc v (by omega))
+    (fun u hu h1 => ((card_le_card fun a ha => by
+      rw [List.mem_toFinset] at ha ⊢
+      exact ((path_below h1).mp hu).subset ha)).trans hcard)
+  have hv : valid (below h choices) h.length = {h} := by
+    ext w
+    rw [valid, mem_filter, mem_nodes, mem_singleton]
+    constructor
+    · rintro ⟨⟨h1, h2⟩, -⟩
+      exact ((path_below h1.le).mp h2).eq_of_length h1
+    · rintro rfl
+      exact ⟨⟨rfl, (path_below le_rfl).mpr (List.prefix_refl _)⟩, hh⟩
+  rw [hv, sum_singleton, Nat.add_sub_cancel_left, Pot_eq (suf_self hcard) he] at key
+  refine le_trans (by exact_mod_cast key) ?_
+  unfold countFrom
+  refine card_le_card_of_injOn (List.drop h.length) ?_ ?_
+  · intro w hw
+    obtain ⟨h1, h2⟩ := mem_filter.mp hw
+    obtain ⟨h3, h4⟩ := mem_continuations.mp h1
+    obtain ⟨v, rfl⟩ := hroot h4 (by omega)
+    rw [List.length_append] at h3
+    rw [List.drop_left]
+    refine mem_filter.mpr ⟨mem_continuations.mpr ⟨by omega, fun v₁ a v₂ hv => ?_⟩,
+      by simpa using h2⟩
+    have := h4 (h ++ v₁) a v₂ (by rw [hv, List.append_assoc])
+    rwa [List.nil_append, below, ite_eq_right (by rw [List.length_append]; omega)] at this
+  · intro w hw w' hw' hww
+    obtain ⟨h1, h2⟩ := mem_continuations.mp (mem_filter.mp hw).1
+    obtain ⟨h3, h4⟩ := mem_continuations.mp (mem_filter.mp hw').1
+    obtain ⟨v, rfl⟩ := hroot h2 (by omega)
+    obtain ⟨v', rfl⟩ := hroot h4 (by omega)
+    simpa using hww
 
 end Account
 
@@ -567,13 +655,16 @@ theorem adaptive (q : ℕ) (hq : 5 ≤ q) (n : ℕ) (choices : List α → Finse
     wordCount q n ≤ countFrom choices [] n := by
   have : NeZero q := ⟨by omega⟩
   rw [wordCount_eq]
-  exact countFrom_ge (β := Fin q) (by simpa using hq) (by simpa using h)
+  have hn : Good ([] : List α) := by
+    rw [good_iff]; rintro s p ⟨h, h', -⟩; simp at h'; omega
+  exact countFrom_ge (β := Fin q) (by simpa using hq) hn (e := fun _ => 0) (by simp) n
+    (by simpa using h)
 
 /-- **Fixed lists.** -/
 theorem lists (q : ℕ) (hq : 5 ≤ q) (n : ℕ) (L : Fin n → Finset α) (hL : ∀ i, (L i).card = q) :
     wordCount q n ≤ listCount L := by
   let choices : List α → Finset α := fun u => if h : u.length < n then L ⟨u.length, h⟩ else ∅
-  refine (adaptive q hq n choices (fun u hu => by simp only [choices, dif_pos hu]; exact hL _)).trans ?_
+  refine (adaptive q hq n choices (fun u hu => by simp only [choices, dite_eq_left hu]; exact hL _)).trans ?_
   unfold countFrom listCount
   refine le_trans (card_le_card (t := (univ.filter
     (fun w : (i : Fin n) → ↥(L i) => SquareFree (fun i => (w i).val))).image

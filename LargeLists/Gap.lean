@@ -314,7 +314,7 @@ theorem F_beta {S : List β} {o x : β} (hS : Good S) (ho : o ∉ S) (hL : 4 ≤
           obtain rfl : P = L+1 := by omega
           rw [show 2*L+4-(L+1) = L+3+0 by omega, g4 _ (by omega)] at a0
           exact hx0 a0.symm
-        rw [if_pos hP]; omega) (1/4 + lam^2/(1-lam)) (by
+        rw [ite_eq_left hP]; omega) (1/4 + lam^2/(1-lam)) (by
       calc _ ≤ ∑ P ∈ (range (2*L+5)).filter (fun P => 3 ≤ P),
               ((if P = L+3 then 1/4 else 0) + lam^(P-1)) := by
             apply sum_le_sum
@@ -422,7 +422,7 @@ theorem F_tail {T E : List β} {o z : β} (hS : Good (T ++ z :: E)) (ho : o ∉ 
       refine ⟨(hM P).mpr ⟨by omega, by omega, by simpa using h4 0 (by omega)⟩, ?_⟩
       by_cases hd : d ≤ E.length
       · split <;> omega
-      · rw [if_pos (Or.inl (key P d (by omega) h2 h3 h4))]; omega) (1/4 + 1/4 + lam^2/(1-lam)) (by
+      · rw [ite_eq_left (Or.inl (key P d (by omega) h2 h3 h4))]; omega) (1/4 + 1/4 + lam^2/(1-lam)) (by
       calc _ ≤ ∑ P ∈ M, ((if P = L+1 then (1/4 : ℝ) else 0) + (if P ≤ E.length + 1 then 1/4 else 0)
                 + (if E.length + 2 ≤ P then lam^(P-E.length) else 0)) := by
             apply sum_le_sum
@@ -432,12 +432,12 @@ theorem F_tail {T E : List β} {o z : β} (hS : Good (T ++ z :: E)) (ho : o ∉ 
             by_cases c1 : P = L+1
             · have a3 : (0:ℝ) ≤ if E.length + 2 ≤ P then lam^(P-E.length) else 0 := by split <;> linarith
               have a2 : (0:ℝ) ≤ if P ≤ E.length + 1 then 1/4 else 0 := by split <;> norm_num
-              rw [if_pos (Or.inl c1), if_pos c1]
+              rw [ite_eq_left (Or.inl c1), ite_eq_left c1]
               linarith
             by_cases c2 : P ≤ E.length + 1
-            · rw [if_pos (Or.inr c2), if_neg c1, if_pos c2, if_neg (by omega)]
+            · rw [ite_eq_left (Or.inr c2), ite_eq_right c1, ite_eq_left c2, ite_eq_right (by omega)]
               linarith
-            · rw [if_neg (by omega), if_neg c1, if_neg c2, if_pos (by omega)]
+            · rw [ite_eq_right (by omega), ite_eq_right c1, ite_eq_right c2, ite_eq_left (by omega)]
               have := wt_le_pow (P-E.length)
               linarith
         _ ≤ _ := by
@@ -701,10 +701,10 @@ theorem F_left {D S₂ : List β} {o b : β} (hS : Good (D ++ b :: S₂)) (ho : 
       rcases Nat.lt_or_ge L P with c | c
       · have := h5.2 c
         exact ⟨mem_filter.mpr ⟨mem_range.mpr (by omega), Or.inr ⟨c, this.2⟩⟩, by
-          rw [if_neg (by omega)]; omega⟩
+          rw [ite_eq_right (by omega)]; omega⟩
       · have := h5.1 c
         exact ⟨mem_filter.mpr ⟨mem_range.mpr (by omega), Or.inl ⟨c, this.2⟩⟩, by
-          rw [if_pos c]; omega⟩) ((1/4 + lam^3/(1-lam)) + lam^4/(1-lam)) (by
+          rw [ite_eq_left c]; omega⟩) ((1/4 + lam^3/(1-lam)) + lam^4/(1-lam)) (by
       rw [← sum_filter_add_sum_filter_not _ (fun P => P ≤ L)]
       apply add_le_add
       · calc _ ≤ ∑ P ∈ ((range (2*L+2)).filter fun P => (P ≤ L ∧ L ≤ P + D.length) ∨
@@ -715,11 +715,11 @@ theorem F_left {D S₂ : List β} {o b : β} (hS : Good (D ++ b :: S₂)) (ho : 
               intro P hP
               have a1 := (mem_filter.mp hP).2
               have a2 := (mem_filter.mp (mem_filter.mp hP).1).2
-              rw [if_pos a1]
+              rw [ite_eq_left a1]
               by_cases c : P = S₂.length + 1
-              · rw [if_pos c, if_neg (by simpa using c), add_zero]
+              · rw [ite_eq_left c, ite_eq_right (by simpa using c), add_zero]
                 exact wt_le_quarter (by omega)
-              · rw [if_neg c, if_pos c, zero_add]; exact wt_le_pow _
+              · rw [ite_eq_right c, ite_eq_left c, zero_add]; exact wt_le_pow _
           _ ≤ _ := by
               rw [sum_add_distrib]
               apply add_le_add
@@ -740,7 +740,7 @@ theorem F_left {D S₂ : List β} {o b : β} (hS : Good (D ++ b :: S₂)) (ho : 
                   have a2 := (mem_filter.mp (mem_filter.mp (mem_filter.mp ha).1).1).2
                   omega
       · refine (sum_le_sum (g := fun P => lam^(P-L-1)) (by
-          intro P hP; rw [if_neg (mem_filter.mp hP).2]; exact wt_le_pow _)).trans ?_
+          intro P hP; rw [ite_eq_right (mem_filter.mp hP).2]; exact wt_le_pow _)).trans ?_
         apply inj_sum
         · intro a ha b hb h
           have a1 := (mem_filter.mp ha).2
@@ -931,7 +931,7 @@ theorem gap_ne {S : List β} {y o : β} (hS : Good S) (ho : o ∉ S) (hy : y ∈
     linarith
   have h1 := exchange hS hyR ho k
   rcases Nat.lt_or_ge R.length k with hk | hk
-  · rw [if_pos hk.le] at h1
+  · rw [ite_eq_left hk.le] at h1
     have h2 := F_SoRy hq hS hyR hR ho (k - (R.length+1))
     have h3 : F ((B ++ y :: R) ++ o :: (R ++ [y])) (k - (R.length+1)) ≤
         F ((B ++ y :: R) ++ o :: R) (k - R.length) := by

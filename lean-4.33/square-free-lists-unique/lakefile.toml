@@ -1,0 +1,21 @@
+name = "UniqueLists"
+version = "0.1.0"
+defaultTargets = ["UniqueLists", "Check"]
+moreLeanArgs = ["-j2"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "UniqueLists"
+roots = ["UniqueLists"]
+
+[[require]]
+name = "LargeLists"
+path = "../square-free-lists-five"
+
+[[lean_lib]]
+name = "Check"
+roots = ["Check"]

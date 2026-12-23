@@ -30,7 +30,7 @@ theorem exists_naming (s : List α) (h : s.toFinset.card ≤ Fintype.card β) [N
   intro a ha b hb hab
   have ha' := List.mem_toFinset.mpr ha
   have hb' := List.mem_toFinset.mpr hb
-  simp only [ha', hb', dif_pos] at hab
+  simp only [ha', hb', dite_eq_left] at hab
   exact congrArg Subtype.val (f.injective hab)
 
 /-- The charge is paid at the second fresh edge. Let `S` be the current suffix with `q - 1` letters
@@ -301,8 +301,8 @@ theorem sum_mid (j L N : ℕ) (hj : L + 2 ≤ j) :
           refine this.trans (mul_le_mul_of_nonneg_right ?_ (by positivity))
           rcases Nat.eq_zero_or_pos d with h | h
           · subst h
-            rw [if_neg (by omega), if_pos (by omega), if_pos rfl]; simp
-          · rw [if_pos (show 1 ≤ d from h), if_neg (by omega : ¬ d = 0)]; simp
+            rw [ite_eq_right (by omega), ite_eq_left (by omega), ite_eq_left rfl]; simp
+          · rw [ite_eq_left (show 1 ≤ d from h), ite_eq_right (by omega : ¬ d = 0)]; simp
         · intro x _ _
           have a1 : (0:ℝ) ≤ if 1 ≤ x.2 then lam^x.2 else 0 := by split <;> positivity
           have a2 : (0:ℝ) ≤ if 2 ≤ x.1 then rho^x.1 else 0 := by split <;> positivity
@@ -388,7 +388,7 @@ theorem sum_long (j L N : ℕ) (hj : L + 4 ≤ j) :
               have : max 2 (4+m-2) = m+2 := by omega
               rw [this]
               simp only [g]
-              rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos h,
+              rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left h,
                 Nat.add_sub_cancel_left, ← mu_lam, mul_pow, mul_pow]
               apply le_of_eq; ring
     _ = (∑ r ∈ range N, g r) * (1/(1-lam)) * (W β (j-(L+4)) : ℝ) := by rw [← sum_mul, ← sum_mul]

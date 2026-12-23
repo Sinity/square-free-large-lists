@@ -44,6 +44,11 @@ These are the root-to-leaf paths of a tree of depth `n`. -/
 def paths {α : Type} (choices : List α → Finset α) (n : ℕ) : Set (List α) :=
   {w | w.length = n ∧ ∀ u a v, w = u ++ a :: v → a ∈ choices u}
 
+/-- Words `v` of length `k` that follow `u` when the letter written after each prefix `w`
+is in `choices w`. -/
+def pathsFrom {α : Type} (choices : List α → Finset α) (u : List α) (k : ℕ) : Set (List α) :=
+  {v | v.length = k ∧ ∀ x a y, v = x ++ a :: y → a ∈ choices (u ++ x)}
+
 /-- One list for each position. -/
 theorem fixed_lists (q : ℕ) (hq : 5 ≤ q) (n : ℕ) (α : Type) (L : Fin n → Finset α)
     (hL : ∀ i, (L i).card = q) : wordCount q n ≤ listCount L :=
@@ -75,8 +80,66 @@ theorem constant (q n : ℕ) (α : Type) (A : Finset α) (hA : A.card = q) :
   simp only [Finset.coe_filter, LargeLists.mem_continuations, LargeLists.Path, List.nil_append]
   rfl
 
+theorem count_paths {α : Type} (choices : List α → Finset α) (u : List α) (k : ℕ) :
+    Set.ncard {v ∈ pathsFrom choices u k | Good (u ++ v)} = LargeLists.countFrom choices u k := by
+  classical
+  unfold LargeLists.countFrom
+  rw [← Set.ncard_coe_finset]
+  congr 1
+  ext w
+  simp only [Finset.coe_filter, LargeLists.mem_continuations, LargeLists.Path]
+  rfl
+
+theorem count_words {q : ℕ} (s : List (Fin q)) (k : ℕ) :
+    Set.ncard {v : List (Fin q) | v.length = k ∧ Good (s ++ v)} = LargeLists.F s k := by
+  classical
+  unfold LargeLists.F
+  rw [← Set.ncard_coe_finset]
+  congr 1
+  ext w
+  simp only [Finset.coe_filter, LargeLists.mem_wordsOf]
+  rfl
+
+/-- Theorem 1 below a square-free word `u` with at most `q` different letters. The map `e`
+names these letters in the constant alphabet. -/
+theorem below (q : ℕ) (hq : 5 ≤ q) (k : ℕ) (α : Type) (choices : List α → Finset α)
+    (u : List α) (hu : Good u) (e : α → Fin q) (he : ∀ a ∈ u, ∀ b ∈ u, e a = e b → a = b)
+    (h : ∀ v : List α, v.length < k → (choices (u ++ v)).card = q) :
+    Set.ncard {v : List (Fin q) | v.length = k ∧ Good (u.map e ++ v)} ≤
+      Set.ncard {v ∈ pathsFrom choices u k | Good (u ++ v)} := by
+  have : NeZero q := ⟨by omega⟩
+  rw [count_paths, count_words]
+  exact LargeLists.countFrom_ge (by simpa using hq) hu he k (by simpa using h)
+
+/-- Equality if all letters of the word written so far are offered again each time. -/
+theorem below_eq (q k : ℕ) (α : Type) (choices : List α → Finset α)
+    (u : List α) (e : α → Fin q) (he : ∀ a ∈ u, ∀ b ∈ u, e a = e b → a = b)
+    (h : ∀ v ∈ pathsFrom choices u v.length, v.length < k → Good (u ++ v) →
+      (choices (u ++ v)).card = q ∧ ∀ a ∈ u ++ v, a ∈ choices (u ++ v)) :
+    Set.ncard {v ∈ pathsFrom choices u k | Good (u ++ v)} =
+      Set.ncard {v : List (Fin q) | v.length = k ∧ Good (u.map e ++ v)} := by
+  rw [count_paths, count_words]
+  refine LargeLists.countFrom_eq k he fun v hv hp hg => ?_
+  simpa using h v ⟨rfl, hp⟩ hv hg
+
+/-- The tree in which every word is offered its own letters again has `wordCount q n`
+square-free paths. -/
+theorem trees_eq (q : ℕ) (hq : 1 ≤ q) (n : ℕ) (α : Type) (choices : List α → Finset α)
+    (h : ∀ u ∈ paths choices u.length, u.length < n → Good u →
+      (choices u).card = q ∧ ∀ a ∈ u, a ∈ choices u) :
+    Set.ncard {w ∈ paths choices n | Good w} = wordCount q n := by
+  have : NeZero q := ⟨by omega⟩
+  have h1 := below_eq q n α choices [] (fun _ => 0) (by simp) (by simpa [paths, pathsFrom] using h)
+  rw [count_words] at h1
+  exact (by simpa [paths, pathsFrom] using h1 :
+    Set.ncard {w ∈ paths choices n | Good w} = LargeLists.F [] n).trans
+      (LargeLists.wordCount_eq q n).symm
+
 end Check
 
 #print axioms Check.fixed_lists
 #print axioms Check.trees
 #print axioms Check.constant
+#print axioms Check.below
+#print axioms Check.below_eq
+#print axioms Check.trees_eq

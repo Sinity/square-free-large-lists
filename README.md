@@ -6,45 +6,57 @@
 
 A word is *square-free* if it has no two equal adjacent blocks. Suppose that at every step someone offers a list of *q* letters, which may depend on everything written so far, and the next letter must come from the list.
 
-**Theorem.** For *q* ≥ 5, at least as many square-free words of length *n* can be written as over one fixed alphabet of *q* letters. Offering the same letters every time gives equality. For lists fixed in advance, equality holds only if all lists are equal (Theorem 2 of the paper; a short written proof, not in Lean).
+**Theorem.** For *q* ≥ 4, at least as many square-free words of length *n* can be written as over one fixed alphabet of *q* letters. Offering the same letters every time gives equality. For lists fixed in advance, equality holds only if all lists are equal (Theorem 2 of the paper).
 
 ![Table with bars. After 012345 the new letter 6 leaves 2640 continuations by five letters; the old letters 0 to 5 leave 2639, 2636, 2622, 2552, 2200 and 0](paper/figure.svg)
 
 An example with lists of six letters. After `012345` one more letter is chosen, then five more follow. The table counts the square-free continuations over six letters. For the new letter `6` it keeps only the last six different letters, `123456`, as history. Each old letter leaves fewer words than the new one, by the deficit shown. The proof rests on this margin.
 
-Rosenfeld conjectured the theorem for *q* = 3. That case is proved in [Square-free words from adaptive lists](https://github.com/Sinity/square-free-lists), with a large finite certificate. The proof here is short and uses no certificate and no table. The case *q* = 4 is not settled here.
+Rosenfeld conjectured the theorem for *q* = 3. That case is proved in [Square-free words from adaptive lists](https://github.com/Sinity/square-free-lists), with a large finite certificate. For *q* ≥ 5 the proof here uses no certificate and no table; for *q* = 4 it uses a finite table of constants. For *q* ≤ 2 the inequality is easy, so it holds for every *q*.
 
 ## What Lean checks
 
-[`Check.lean`](Check.lean) restates the definitions from scratch. Reading that one file is enough to know what has been proved.
+In each project a file `Check.lean` restates the definitions from scratch. Reading that one file is enough to know what has been proved. All proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`.
+
+**Main project** (this folder, Lean and Mathlib 4.37.1), in [`Check.lean`](Check.lean):
 
 | Lean name | Statement |
 |---|---|
 | `Check.trees` | In a tree of depth *n* where every inner vertex has *q* ≥ 5 children with distinct letters, at least `wordCount q n` root-to-leaf paths are square-free. |
 | `Check.fixed_lists` | The case of one list for each position. |
 | `Check.constant` | Offering the same *q* letters everywhere gives exactly `wordCount q n`. |
+| `Check.below`, `Check.below_eq` | The same comparison below a given word with at most *q* different letters, and equality if all letters written so far are always offered again. |
+| `Check.trees_eq` | Equality for adaptive lists that always offer all letters written so far again. |
 
-The proof is in [`LargeLists/`](LargeLists/), about 3,800 lines. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Section 6 of the paper lists which lemma is which Lean theorem.
+**Four letters and Theorem 2** (Lean and Mathlib 4.33.1), in [`lean-4.33`](lean-4.33/):
+
+| Project | Statement |
+|---|---|
+| [`square-free-lists-four`](lean-4.33/square-free-lists-four/Check.lean) | `Check.trees` and `Check.fixed_lists` for all *q* ≥ 4. |
+| [`square-free-lists-unique-four`](lean-4.33/square-free-lists-unique-four/CheckUnique.lean) | `CheckUnique.fixed_lists_unique`: Theorem 2 for all *q* ≥ 4. |
+
+Section 6 of the paper lists which lemma is which Lean theorem, and what is not in Lean (Theorem 3 on random letters and a few numbers).
 
 ```sh
 lake exe cache get
-lake build                                 # prints the axiom report from Check.lean
+lake build                                 # main project; prints the axiom report from Check.lean
 lake comparator --config comparator.json   # Challenge.lean against Check.lean
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. All project modules were built from a fresh clone in an empty directory, with the prebuilt Mathlib cache, and Comparator accepted the three statements with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild.
+For version 1 of the paper Comparator accepted `trees`, `fixed_lists` and `constant` of the main project with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild. Comparator has not been run on the present version or on the projects in `lean-4.33`.
 
 ## Scripts
 
-No step of the proof uses these. They compute the numbers in the text, in exact arithmetic, with plain Python 3.
+No Lean proof uses these. They compute the numbers in the text, in exact arithmetic, with plain Python 3.
 
-- `scripts/section1_numbers.py`: the comparisons in Section 1 (words with merged letters; 96 and 115 continuations) and the count 151152 in Section 7.
-- `scripts/embedding.py`: the search behind the statement that the constant tree does not embed in every other tree.
-- `scripts/figure_numbers.py`: the rows of Figure 1 and the word in Figure 2.
+- `scripts/section1_numbers.py`: the comparisons in Section 1 (words with merged letters; 96 and 115 continuations).
+- `scripts/embedding.py`: the exact search for injections of small depth (Section 1; the paper has a proof for every *q* ≥ 3).
+- `scripts/figure_numbers.py`: the numbers in Figure 2, and the squares and dead words used as examples.
 - `scripts/check_constants.py`: the constants in Sections 3 to 5, and the payment rule on random squares for *q* = 5 and 6.
+- `scripts/four-letters/q4relaxed.py`: checks the constants for *q* = 4 in `q4relaxed.json` (Section 7; 40 seconds, 415 MB, ends with `ALL OK`). The written proof for *q* = 4 uses this program; the Lean proof does not.
 
 ## Contributions
 
-Sinity directed the project. Claude Opus 5.6 agents (Anthropic) found the arguments, formalized the main theorem and wrote the paper. The idea of fees on fresh letters comes from the paper on *q* = 3. Gemini 4 Neon (Google) audited two earlier written proofs, not the present text. No human mathematical review is claimed.
+Sinity directed the project. Claude Opus 5.6 agents (Anthropic) found the arguments, formalized the theorems and wrote the paper. The idea of fees on fresh letters comes from the paper on *q* = 3. Gemini 4 Neon (Google) audited two earlier written proofs, not the present text. No human mathematical review is claimed.
 
 The whole repository, including the paper, is licensed under Apache-2.0 (`LICENSE`). The paper is also available under CC BY 4.0 (`NOTICE`).

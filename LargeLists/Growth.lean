@@ -467,7 +467,7 @@ theorem F_lower (hq : 5 ≤ Fintype.card β) (h : List β) (hh : h ≠ []) (hg :
       exact ⟨mem_wordsOf.mp hv2.1, hv2.2, hv1.2.2⟩
     by_cases h1 : l P = 1
     · obtain ⟨k, rfl⟩ : ∃ k', k = k'+1 := ⟨k-1, by omega⟩
-      rw [h1, wt, if_pos rfl]
+      rw [h1, wt, ite_eq_left rfl]
       have hlt : h.length - P < h.length := by omega
       apply count_first hq y (h[h.length - P])
       intro v hv
@@ -476,7 +476,7 @@ theorem F_lower (hq : 5 ≤ Fintype.card β) (h : List β) (hh : h ≠ []) (hg :
       rw [a3 0 le_rfl (by omega), Nat.add_zero, gl v _ hlt, List.getElem?_eq_getElem hlt]
     · have := count_forced h y (I P) (P := P) (m := 0) (L := l P) (k := k) hmem hh h0 (by omega)
       rw [W_zero, one_mul] at this
-      rw [wt, if_neg h1]
+      rw [wt, ite_eq_right h1]
       exact le_trans (by exact_mod_cast this) (W_ratio hq k _ hlk)
   have hN : W β k ≤ F h k + (∑ a ∈ Icc 2 k, ∑ m ∈ (range (k+1)).filter (fun m => 2*m+a ≤ k),
       W β m * W β (k-(2*m+a))) + ∑ P ∈ M.filter (fun P => l P ≤ k), (I P).card := by
