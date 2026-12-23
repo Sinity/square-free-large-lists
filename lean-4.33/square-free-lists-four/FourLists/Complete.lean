@@ -1,4 +1,6 @@
-import FourLists.Kills
+module
+
+public import FourLists.Kills
 
 /-!
 # All kills have one of two forms
@@ -8,6 +10,8 @@ end of `h` with at least two letters and `l c` is square-free, or it is read off
 an end of `h` with `a` letters has period `P < a`, and `p` continues it to a square. So a list
 generated from these two forms contains every kill.
 -/
+
+public section
 
 namespace LargeLists
 

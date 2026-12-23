@@ -1,6 +1,8 @@
-import FourLists.CheckGap
-import FourLists.Data.Rest
-import FourLists.Data.Wide
+module
+
+public import FourLists.CheckGap
+public import FourLists.Data.Rest
+public import FourLists.Data.Wide
 
 /-!
 # Words that show the gaps
@@ -11,6 +13,8 @@ such words for `1213121` and each possible end of the history before `0 1213121`
 
 Written by `generate.py`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

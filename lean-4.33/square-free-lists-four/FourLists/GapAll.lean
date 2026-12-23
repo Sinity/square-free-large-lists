@@ -1,7 +1,9 @@
-import FourLists.Cover
-import FourLists.FeeRow
-import FourLists.LongStep
-import FourLists.Wide
+module
+
+public import FourLists.Cover
+public import FourLists.FeeRow
+public import FourLists.LongStep
+public import FourLists.Wide
 
 /-!
 # Fee and gap, for words over 0, 1, 2, 3
@@ -10,6 +12,8 @@ import FourLists.Wide
 into the row of `S` is at most the difference between the continuations after `S 0` and after the
 history with any letter `y`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

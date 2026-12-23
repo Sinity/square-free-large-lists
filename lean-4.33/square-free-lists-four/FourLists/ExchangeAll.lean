@@ -1,8 +1,10 @@
-import FourLists.GapData.ExchangeFee
-import FourLists.ExchangeStep
-import FourLists.LongPrefix
-import FourLists.Pairs
-import FourLists.Tables
+module
+
+public import FourLists.GapData.ExchangeFee
+public import FourLists.ExchangeStep
+public import FourLists.LongPrefix
+public import FourLists.Pairs
+public import FourLists.Tables
 
 /-!
 # The exchange of an old letter and a new one
@@ -11,6 +13,8 @@ import FourLists.Tables
 o) j` for every `j`. `exchange_many` is the stronger form for `j ≥ 10`, with the margins of the
 table.
 -/
+
+public section
 
 namespace LargeLists.Check
 

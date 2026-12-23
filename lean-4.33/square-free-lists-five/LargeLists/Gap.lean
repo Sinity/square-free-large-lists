@@ -1,4 +1,6 @@
-import LargeLists.Growth
+module
+
+public import LargeLists.Growth
 
 /-!
 # Gaps: how much better a new letter is than an old one
@@ -6,6 +8,8 @@ import LargeLists.Growth
 `S` is a square-free word that does not contain `o`. After renaming, `F (S ++ [o])` counts
 continuations after a fresh letter, and `F (S ++ [y])` or `F (o :: S ++ [o])` those after an old one.
 -/
+
+public section
 
 namespace LargeLists
 

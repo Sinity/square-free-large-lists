@@ -1,8 +1,12 @@
+module
+
 /-!
 # What every edge after `0102010` keeps from squares with `r + δ ≥ 5`
 
 Written by `generate.py`: upper bounds for `64 D² keep / W i`, for `i = 0, …, 44` letters after `S`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

@@ -1,7 +1,9 @@
-import FourLists.ExchangeAll
-import FourLists.GapData.Ends
-import FourLists.GapStep
-import FourLists.LongGaps
+module
+
+public import FourLists.ExchangeAll
+public import FourLists.GapData.Ends
+public import FourLists.GapStep
+public import FourLists.LongGaps
 
 /-!
 # The gap after a word with at least ten letters
@@ -10,6 +12,8 @@ The new letter is 0, and `S` is a square-free word over 1, 2, 3. Three cases: so
 `S` (`gap_live`); none can, and the history ends in `Z 0 S` with a nonempty end `Z` of `S`
 (`gap_repeat`); none can (`gap_dead`).
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

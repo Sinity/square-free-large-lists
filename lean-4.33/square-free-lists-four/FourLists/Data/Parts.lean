@@ -1,6 +1,10 @@
-import FourLists.Data.Upper
+module
+
+public import FourLists.Data.Upper
 
 /-! Lists of lower entries can be checked in parts. Written by `generate.py`. -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

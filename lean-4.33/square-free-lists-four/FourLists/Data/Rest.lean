@@ -1,5 +1,7 @@
-import FourLists.CheckUpper
-import FourLists.Data.Upper
+module
+
+public import FourLists.CheckUpper
+public import FourLists.Data.Upper
 
 /-!
 # Data for the exact counts, the upper entries and the growth
@@ -8,6 +10,8 @@ Written by `generate.py` from the certificate. `counts` bounds the number of con
 letters, `lower` has the lower entries, `kills` the words used for each upper entry, `firstW` the
 numbers `W 0, …, W 10`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

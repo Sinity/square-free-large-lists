@@ -1,16 +1,20 @@
-import FourLists.Data.Rest
-import FourLists.Data.Lower1
-import FourLists.Data.Lower2
-import FourLists.Data.Lower3
-import FourLists.Data.Lower4
-import FourLists.Data.Lower5
-import FourLists.Data.Lower6
-import FourLists.Data.Lower7
-import FourLists.Data.Lower8
-import FourLists.Data.Lower9
-import FourLists.Data.Lower10
+module
+
+public import FourLists.Data.Rest
+public import FourLists.Data.Lower1
+public import FourLists.Data.Lower2
+public import FourLists.Data.Lower3
+public import FourLists.Data.Lower4
+public import FourLists.Data.Lower5
+public import FourLists.Data.Lower6
+public import FourLists.Data.Lower7
+public import FourLists.Data.Lower8
+public import FourLists.Data.Lower9
+public import FourLists.Data.Lower10
 
 /-! Every node of the trie `lower` is a checked entry. Written by `generate.py`. -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

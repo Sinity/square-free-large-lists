@@ -4,7 +4,7 @@ usage: generate.py DIR   (DIR holds q4relaxed.json and q4relaxed.py; output goes
 The bounds follow FeeBound.lean; where the gap is larger than the fee, a row lies in the middle between the two."""
 import sys,os,json,re,textwrap
 sys.path.insert(0,sys.argv[1])
-import q4relaxed as c
+import q4relaxed as c,lean_module
 OUT=os.path.dirname(os.path.abspath(__file__));TOP=44
 c.setup(json.load(open(os.path.join(sys.argv[1],'q4relaxed.json'))))
 from q4relaxed import D,PB,XYZ,S7,HALF,T102,can,liv,tern,own,rec,fits,gap,ctxo,contexts,cost7,rhi,rlo,H,L,cl,fl,low1,UNK,sf
@@ -131,11 +131,11 @@ def feeRow (S : List Nat) (i : Nat) : Nat := rowAt keptRows S i + rowAt recvRows
 end LargeLists.Check.Data
 '''%(rows((name(S),K[S]) for S in types),rows((name(S),V[S]) for S in types),
      rows(([(x+1)%4 for x in k],v) for k,v in sorted(X.items(),key=lambda x:(len(x[0]),x[0]))),*(num(l,'  ') for l in long))
-open(os.path.join(OUT,'Rows.lean'),'w').write(text)
+lean_module.write(os.path.join(OUT,'Rows.lean'),text)
 wide=[int(a) for a,_ in re.findall(r'\((\d+),(\d+)\)',open(os.path.join(OUT,'../Data/Wide.lean')).read().split('def wide')[1].split('theorem')[0])]
 fld=lambda r,j:r>>(40*j)&(1<<40)-1
 base=[sum(64*(k+6)*fld(wide[i],k+7)*H(S7+Z,i-k-7) for k in range(15) if k+7<=i)+(1700000000000 if i>=22 else 0) for i in I]
-open(os.path.join(OUT,'CtxBase.lean'),'w').write('''/-!
+lean_module.write(os.path.join(OUT,'CtxBase.lean'),'''/-!
 # What every edge after `0102010` keeps from squares with `r + δ ≥ 5`
 
 Written by `generate.py`: upper bounds for `64 D² keep / W i`, for `i = 0, …, 44` letters after `S`.

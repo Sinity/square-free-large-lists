@@ -1,13 +1,15 @@
-import FourLists.GrowthStep
-import FourLists.Link
-import FourLists.Ratios
-import FourLists.Data.CountsOk
-import FourLists.Data.GrowthOk
-import FourLists.Data.LinkOk
-import FourLists.Data.Numbers
-import FourLists.Data.ShapeOk
-import FourLists.Data.UpperOk
-import FourLists.Data.WordsOk
+module
+
+public import FourLists.GrowthStep
+public import FourLists.Link
+public import FourLists.Ratios
+public import FourLists.Data.CountsOk
+public import FourLists.Data.GrowthOk
+public import FourLists.Data.LinkOk
+public import FourLists.Data.Numbers
+public import FourLists.Data.ShapeOk
+public import FourLists.Data.UpperOk
+public import FourLists.Data.WordsOk
 
 /-!
 # The tables are correct for every length
@@ -16,6 +18,8 @@ import FourLists.Data.WordsOk
 and `W (k-1) / W k` lies between `A/D` and `B/D` for `k > 10`. All finite checks were made by the
 kernel.
 -/
+
+public section
 
 namespace LargeLists.Check
 

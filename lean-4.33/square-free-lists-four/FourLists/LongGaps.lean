@@ -1,4 +1,6 @@
-import FourLists.Known
+module
+
+public import FourLists.Known
 
 /-!
 # Long words `S`
@@ -6,6 +8,8 @@ import FourLists.Known
 Lower bounds for the numbers of continuations of `S o c` for the words `c` that serve as gaps when
 `S` has at least ten letters. Only the last letters of `S o c` enter; `F_known` bounds the rest.
 -/
+
+public section
 
 namespace LargeLists
 

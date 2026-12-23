@@ -1,4 +1,6 @@
-import LargeLists.Charge
+module
+
+public import LargeLists.Charge
 
 /-!
 # The potential, and its decrease at one vertex
@@ -6,6 +8,8 @@ import LargeLists.Charge
 `Pot k w` counts the square-free continuations by `k` letters of the last `q` distinct letters of
 `w`, over an alphabet of size `q`.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

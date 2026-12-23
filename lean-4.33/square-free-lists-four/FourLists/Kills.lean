@@ -1,4 +1,6 @@
-import LargeLists.Growth
+module
+
+public import LargeLists.Growth
 
 /-!
 # The kill identity
@@ -9,6 +11,8 @@ is lost exactly if it starts with a *kill*: a minimal `p` with `l p` square-free
 second needs every kill of at most `M` letters and bounds the longer ones by `lost`.
 Nothing depends on the size of the alphabet.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

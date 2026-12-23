@@ -1,4 +1,6 @@
-import FourLists.Names
+module
+
+public import FourLists.Names
 
 /-!
 # A passed check gives the step at every length
@@ -6,6 +8,8 @@ import FourLists.Names
 `lo_of_check`: if `loOk` returns `true`, the lower entry passes `LoStep` at every length `k ≥ 1`.
 For `k ≥ 22` the check of length 22 is used; the rows are constant from field 10 on.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

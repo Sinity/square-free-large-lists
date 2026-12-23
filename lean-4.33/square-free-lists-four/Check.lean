@@ -1,9 +1,13 @@
-import FourLists
+module
+
+public import FourLists
 
 /-!
 Independent copy of the definitions and the statements, in a fresh namespace.
 Reading this file is enough to know what has been proved.
 -/
+
+@[expose] public section
 
 namespace Check
 

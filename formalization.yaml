@@ -9,8 +9,15 @@ project:
     at least as many root-to-leaf paths spell square-free words as there are
     square-free words of length n over q letters. The same bound holds for
     words whose letter at each position comes from a prescribed list of q
-    letters. For every q, offering the same q letters at every vertex gives
-    equality. The proof compares each vertex with the constant tree through its
+    letters each. For n >= 1, equality for such prescribed lists holds only if
+    all lists are equal. For every q, offering the same q letters at every
+    vertex gives equality. If X_1, ..., X_n are random letters from a finite
+    alphabet, and no letter has conditional probability above 1/q of being X_i
+    after any beginning X_1 ... X_(i-1) of positive probability, then the word
+    is square-free with probability at least T/q^n, where T is the number of
+    square-free words of length n over q letters. If the letters are
+    independent and n >= 2, this is an equality if and only if all of them are
+    uniform on one set of q letters. The proof compares each vertex with the constant tree through its
     last q different letters, and pays for the squares this comparison misses
     with fees on edges that write a new letter. For q >= 5 it uses no finite
     certificate; for q = 4 it uses a finite table of constants, checked by the
@@ -31,7 +38,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06026"
-    note: "The paper of this project, also in paper/. Its Theorem 1, the equality for constant lists and Theorem 2 are formalized here; its Theorem 3 is not."
+    note: "The paper of this project, also in paper/. Its Theorems 1, 2 and 3 and the equality for constant lists are formalized here."
   - title: "Avoiding squares over words with lists of size three"
     authors: ["Matthieu Rosenfeld"]
     type: paper
@@ -47,7 +54,7 @@ sources:
   - title: "Square-free words from adaptive lists"
     authors: ["Sinity"]
     type: paper
-    relationship: background
+    relationship: adapts
     id: "https://hexagonmath.org/2612.05606"
     note: "The case q = 3; source of the idea of fees on fresh letters and of the conjecture for all q >= 3."
 status:
@@ -55,9 +62,12 @@ status:
     The main project proves the six theorems in comparator.json: trees,
     fixed_lists and below for q >= 5, and three theorems on equality. The
     folder lean-4.33 has more projects, for Lean 4.33.1: trees and
-    fixed_lists for q >= 4, and Theorem 2 of the paper for q >= 4. Not covered: Theorem 3 of the paper
-    and some numbers in Section 1, which come from the programs in scripts/ and
-    are not used in the proof.
+    fixed_lists for q >= 4, and Theorems 2 and 3 of the paper for q >= 4. Not
+    covered: some numbers in Section 1, which come from the programs in
+    scripts/ and are not used in the proof. In the alignment below, the modules
+    FourLists.Main, CheckUnique and CheckSquareFree belong to the projects
+    square-free-lists-four, square-free-lists-unique-four and
+    square-free-random in lean-4.33.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -79,7 +89,9 @@ fidelity:
   divergences: >-
     Trees are given by a function from prefixes to finite sets of letters;
     vertices at depth less than n must offer exactly q letters. Paths are
-    lists. The paper's written proof of Theorem 1 has the same
+    lists. Random letters are functions on a probability space, and
+    conditional probabilities are required only after words of positive
+    probability. The paper's written proof of Theorem 1 has the same
     steps and constants as the Lean proof but is not a transcription of it.
 review:
   status: agent-reviewed
@@ -107,5 +119,21 @@ alignment:
     - source: "paper, Section 5, equality for adaptive lists"
       lean: "Check.trees_eq"
       module: "Check"
+      status: proved
+    - source: "paper, Theorem 1 for q >= 4"
+      lean: "LargeLists.adaptive_four"
+      module: "FourLists.Main"
+      status: proved
+    - source: "paper, Theorem 2"
+      lean: "CheckUnique.fixed_lists_unique"
+      module: "CheckUnique"
+      status: proved
+    - source: "paper, Theorem 3, inequality"
+      lean: "CheckSquareFree.square_free"
+      module: "CheckSquareFree"
+      status: proved
+    - source: "paper, Theorem 3, equality for independent letters"
+      lean: "CheckSquareFree.square_free_eq"
+      module: "CheckSquareFree"
       status: proved
 acknowledgements: "Matthieu Rosenfeld, whose questions started this work, and the Lean and Mathlib communities."

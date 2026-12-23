@@ -1,6 +1,10 @@
-import FourLists.Data.Rest
+module
+
+public import FourLists.Data.Rest
 
 /-! # Small facts about the data: the ratio rows and the shape of the tables -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

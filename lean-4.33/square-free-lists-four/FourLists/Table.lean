@@ -1,4 +1,6 @@
-import FourLists.Kills
+module
+
+public import FourLists.Kills
 
 /-!
 # Tables of bounds for `F w k / W k`
@@ -9,6 +11,8 @@ entry at length `k` follows from entries at smaller lengths by one use of the ki
 `table_sound`: if every entry is trivial or passes its step, all entries are correct.
 The numbers occur only in the hypotheses.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

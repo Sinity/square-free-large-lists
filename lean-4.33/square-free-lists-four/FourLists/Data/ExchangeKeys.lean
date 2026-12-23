@@ -1,7 +1,11 @@
-import FourLists.Data.Exchange1
-import FourLists.Data.Exchange2
+module
+
+public import FourLists.Data.Exchange1
+public import FourLists.Data.Exchange2
 
 /-! The parts of the exchange table contain all pairs. Written by `generate.py`. -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

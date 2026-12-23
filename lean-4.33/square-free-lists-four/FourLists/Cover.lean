@@ -1,5 +1,7 @@
-import FourLists.CheckGap
-import FourLists.Pairs
+module
+
+public import FourLists.CheckGap
+public import FourLists.Pairs
 
 /-!
 # Every type is listed
@@ -7,6 +9,8 @@ import FourLists.Pairs
 `cover`: if `coverOk` returns `true`, a square-free word with three different letters is a listed
 word up to names, or none of its letters can follow it.
 -/
+
+public section
 
 namespace LargeLists.Check
 
@@ -21,8 +25,8 @@ theorem Seen.card {S seen : List (Fin 4)} (h : Seen S seen) : seen.length = S.to
 theorem names_inj {r T : List ℕ} (h : ∀ x ∈ r, x ∈ T) : ∀ x ∈ r, ∀ y ∈ r, idx x T = idx y T → x =
     y := by
   intro x hx y hy hxy
-  have h1 := names_spec.idx_get x T (h x hx)
-  have h2 := names_spec.idx_get y T (h y hy)
+  have h1 := idx_get x T (h x hx)
+  have h2 := idx_get y T (h y hy)
   rw [hxy, h2] at h1
   exact (Option.some.inj h1).symm
 

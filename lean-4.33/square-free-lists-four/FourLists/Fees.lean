@@ -1,10 +1,14 @@
-import FourLists.Weights
+module
+
+public import FourLists.Weights
 
 /-!
 # Edges without a fee
 
 This holds for any payment rule.
 -/
+
+public section
 
 namespace LargeLists
 

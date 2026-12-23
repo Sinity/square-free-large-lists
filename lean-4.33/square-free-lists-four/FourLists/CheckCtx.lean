@@ -1,5 +1,7 @@
-import FourLists.CheckFee
-import FourLists.FeeData.CtxBase
+module
+
+public import FourLists.CheckFee
+public import FourLists.FeeData.CtxBase
 
 /-!
 # The checker for what an edge after `0102010` keeps
@@ -8,6 +10,8 @@ import FourLists.FeeData.CtxBase
 not occur in `S z` are 5, 6, …. The program runs through all such `c` with at most five letters,
 from the last letter on.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

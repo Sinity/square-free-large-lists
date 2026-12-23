@@ -1,4 +1,6 @@
-import UniqueLists.Extend
+module
+
+public import UniqueLists.Extend
 
 /-!
 # Fixed lists: equality only for equal lists
@@ -7,6 +9,8 @@ import UniqueLists.Extend
 lists `L 0, …, L (n-1)` of `q` letters allow exactly as many square-free words as one constant list, they
 are all equal. `unique_five` is the case `q ≥ 5`, where the inequality is `LargeLists.adaptive`.
 -/
+
+@[expose] public section
 
 namespace UniqueLists
 
@@ -92,7 +96,7 @@ theorem strict {q n : ℕ} (hq : 4 ≤ q) (H : Adaptive q n α) (L : Fin n → F
     push Not at hc
     exact hmA (eq_of_subset_of_card_le hc (by rw [hL, hL]))
   -- a word over the first list ending in `y`
-  obtain ⟨t, ht, htA, hgood⟩ := exists_last (by rw [hL]; exact hq) hyA (m - 1)
+  obtain ⟨t, ht, htA, hgood⟩ := exists_last (A := A) (by rw [hL]; exact hq) y (m - 1)
   let u := t ++ [y]
   have hul : u.length = m := by simp [u, ht]; omega
   have huA : ∀ a ∈ u, a ∈ A := by

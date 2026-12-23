@@ -1,5 +1,7 @@
-import FourLists.Table
-import FourLists.Check
+module
+
+public import FourLists.Table
+public import FourLists.Check
 
 /-!
 # The bounds for `W (k-1) / W k`
@@ -8,6 +10,8 @@ import FourLists.Check
 products as fractions of natural numbers, so that a finite computation compares them with the rows
 of the tables.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

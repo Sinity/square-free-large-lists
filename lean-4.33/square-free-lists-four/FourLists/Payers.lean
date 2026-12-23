@@ -1,4 +1,6 @@
-import LargeLists.Main
+module
+
+public import LargeLists.Main
 
 /-!
 # Who pays for an invalid word over lists of four letters
@@ -9,6 +11,8 @@ that `countFrom_of_weights` expects. The weight `θ` of the second payer in the 
 parameter. The word lemmas say which edges are fresh, how many letters follow them, and which
 charges can meet at one edge.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

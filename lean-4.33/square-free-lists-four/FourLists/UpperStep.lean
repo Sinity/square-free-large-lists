@@ -1,5 +1,7 @@
-import FourLists.Counts
-import FourLists.Step
+module
+
+public import FourLists.Counts
+public import FourLists.Step
 
 /-!
 # Upper entries
@@ -7,6 +9,8 @@ import FourLists.Step
 `upper_of_check`: if every node of the upper trie passes `upperNode`, then every upper entry is
 known (lengths 0 to 9, from the counts) or passes `HiStep` (lengths from 10 on).
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

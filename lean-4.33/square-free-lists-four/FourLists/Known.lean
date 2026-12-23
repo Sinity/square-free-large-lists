@@ -1,5 +1,7 @@
-import FourLists.Exchange
-import FourLists.Table
+module
+
+public import FourLists.Exchange
+public import FourLists.Table
 
 /-!
 # Words of which only the end is known, without a new letter
@@ -9,6 +11,8 @@ import FourLists.Table
 determines the next letters; `Q` lists the possible periods with a number of letters that are
 determined. Words that begin with an element of `T` may be given up at once.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

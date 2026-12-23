@@ -1,5 +1,7 @@
-import FourLists.Exchange
-import FourLists.Table
+module
+
+public import FourLists.Exchange
+public import FourLists.Table
 
 /-!
 # Prefixes of which only the last letters are known
@@ -8,6 +10,8 @@ After a new letter `o`, the letters far to the left matter little: a square that
 `o` in its first half. `F_long` bounds the loss, and `exchange_long` reduces the exchange to the
 known end `V`.
 -/
+
+public section
 
 namespace LargeLists
 

@@ -1,3 +1,5 @@
+module
+
 /-!
 # Upper bounds for the fees
 
@@ -6,6 +8,8 @@ larger `i`. The number bounds `D * fee / W i` for an edge with the word `S` befo
 `i = j - |S|` and `j` letters follow the edge. The letters of `S` are 1, 2, 3 in order of
 appearance, and 0 is the new letter.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

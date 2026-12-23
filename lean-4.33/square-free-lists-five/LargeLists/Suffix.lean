@@ -1,10 +1,14 @@
-import LargeLists.Growth
+module
+
+public import LargeLists.Growth
 
 /-!
 # The current alphabet, fresh letters, and the square charged to an invalid word
 
 `suf m u` is the longest suffix of `u` with at most `m` distinct letters.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

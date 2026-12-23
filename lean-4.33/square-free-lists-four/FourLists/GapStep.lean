@@ -1,6 +1,8 @@
-import FourLists.CheckGap
-import FourLists.ExchangeStep
-import FourLists.Known
+module
+
+public import FourLists.CheckGap
+public import FourLists.ExchangeStep
+public import FourLists.Known
 
 /-!
 # The gap at the letter that is not new
@@ -9,6 +11,8 @@ import FourLists.Known
 that ends in `c 0 S` the letter 0 leaves less continuations than after `S` alone, and the difference
 is at least the fee.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

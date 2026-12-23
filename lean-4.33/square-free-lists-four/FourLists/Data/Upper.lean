@@ -1,4 +1,6 @@
-import FourLists.Check
+module
+
+public import FourLists.Check
 
 /-!
 # Shared data for the lower entries
@@ -7,6 +9,8 @@ Written by `generate.py` from the certificate. All numbers are fractions with de
 entries (a row has fields for the lengths 0 to 21), `after0` the words that can follow the letter 0 by length, and
 `ratios` the bounds for `W (k-n) / W k`, one row for each `k = 1, …, 22`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

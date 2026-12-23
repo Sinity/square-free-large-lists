@@ -1,6 +1,8 @@
-import FourLists.FeeCtx
-import FourLists.Fees
-import FourLists.GapAll
+module
+
+public import FourLists.FeeCtx
+public import FourLists.Fees
+public import FourLists.GapAll
 
 /-!
 # Lists of four letters
@@ -10,6 +12,8 @@ import FourLists.GapAll
 letters has at least as many square-free words as the tree with the same four letters everywhere.
 `adaptive_four` and `lists_four` add the theorem for `q ≥ 5`.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

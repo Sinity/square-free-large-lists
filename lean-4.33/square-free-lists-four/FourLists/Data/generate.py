@@ -4,7 +4,7 @@ usage: generate.py DIR   (DIR holds the two files; output goes to the directory 
 Words are numbers in base 4, last letter lowest, named so that the last letter is 0."""
 import sys,os,json,glob
 sys.path.insert(0,sys.argv[1])
-import q4relaxed as c
+import q4relaxed as c,lean_module
 OUT=os.path.dirname(os.path.abspath(__file__));LEN=22;MODULES=int(sys.argv[2]) if len(sys.argv)>2 else 10
 c.setup(json.load(open(os.path.join(sys.argv[1],'q4relaxed.json'))));D=c.D
 row=lambda l:sum(x<<(40*j) for j,x in enumerate(l))
@@ -63,7 +63,7 @@ end LargeLists.Check.Data
 '''%(D,top,two,trie(upper,fill='top'),L([[num(w) for w in e] for e in E]),L([row(r) for r in R]),
      ''.join('  | %d => Nat.add %d (Nat.mul n %d)\n'%(M,c.tail(M),c.PB[M+1]) for M in Ms))
 i=up.index('import FourLists.Check\n');up='import FourLists.Check\n\n'+up[:i].rstrip()+'\n'+up[i+len('import FourLists.Check\n'):]
-open(OUT+'/Upper.lean','w').write(up)
+lean_module.write(OUT+'/Upper.lean',up)
 ent=[]
 for w,(v,M) in c.LO.items():
     b=back(w);a=c.NT[0];k=c.kills(w,M);ent.append((b,(num(b[::-1]),len(w),v,M),(c.NT[0]-a)*(1+len(w)/20)+3*len(k)))
@@ -75,7 +75,7 @@ def divide(l,n):
     for x in l:parts[min(int(acc/tot*n),n-1)].append(x);acc+=x[2]
     return [p for p in parts if p]
 parts=divide(ent,MODULES)
-open(OUT+'/Parts.lean','w').write('''import FourLists.Data.Upper
+lean_module.write(OUT+'/Parts.lean','''import FourLists.Data.Upper
 
 /-! Lists of lower entries can be checked in parts. Written by `generate.py`. -/
 
@@ -94,7 +94,7 @@ end LargeLists.Check.Data
 ''')
 for k,p in enumerate(parts,1):
     q=['lower%d_%d'%(k,a) for a in range(1,len(divide(p,PARTS))+1)]
-    open(OUT+'/Lower%d.lean'%k,'w').write('''import FourLists.Data.Parts
+    lean_module.write(OUT+'/Lower%d.lean'%k,'''import FourLists.Data.Parts
 
 /-! Lower entries, file %d of %d. Written by `generate.py`. -/
 
@@ -146,7 +146,7 @@ G=[(row([0]+[upper_ratio(i,n) for n in range(1,17)]),row([0]+[lower_ratio(i,n) f
 E8=list(E)
 while len(E8)<9:E8.append([w+(x,) for w in E8[-1] for x in range(4) if c.sf((0,)+w+(x,))])
 beyond=c.cl(c.PB[9],c.G1)+1
-open(OUT+'/Rest.lean','w').write("""import FourLists.CheckUpper
+lean_module.write(OUT+'/Rest.lean',"""import FourLists.CheckUpper
 import FourLists.Data.Upper
 
 /-!
@@ -194,7 +194,7 @@ def beyondGrow : Nat := %d
 end LargeLists.Check.Data
 """%(c.A,c.B,fulltrie(cn),fulltrie(low),L(K),L(c.W[:11]),L(Rlo),L(G),L([[num(w) for w in e] for e in E8]),beyond))
 def module(name,doc,thms):
-    open(OUT+'/%s.lean'%name,'w').write("import FourLists.%s\n\n/-! %s Written by `generate.py`. -/\n\nnamespace LargeLists.Check.Data\n\nset_option maxRecDepth 100000\n\n"%("Data.Rest",doc)
+    lean_module.write(OUT+'/%s.lean'%name,"import FourLists.%s\n\n/-! %s Written by `generate.py`. -/\n\nnamespace LargeLists.Check.Data\n\nset_option maxRecDepth 100000\n\n"%("Data.Rest",doc)
       +''.join('theorem %s :\n    %s = true := by decide +kernel\n\n'%t for t in thms)+'end LargeLists.Check.Data\n')
 module('CountsOk','The exact numbers `W k` and the bounds for the counts.',[
   ('firstW_ok','(Nat.beq (firstW.headD 0) 1 && countsOk 0 firstW.tail)'),('counts_ok','counts.all (countNode counts) 0 0')])
@@ -207,7 +207,7 @@ module('UpperOk','The upper entries.',[('upper_ok','upper.all (upperNode D (Nat.
 module('GrowthOk','The growth.',[('growth_ok','growOk D A B beyondGrow (allPatterns upper lower top two 2 after0Long.tail) 10 ratiosGrow')])
 print(len(cn),'count rows',len(low),'lower',sum(map(len,E8)),'words after 0')
 ls=range(1,MODULES+1)
-open(OUT+'/LinkOk.lean','w').write("import FourLists.Data.Rest\n"+''.join('import FourLists.Data.Lower%d\n'%k for k in ls)+"""
+lean_module.write(OUT+'/LinkOk.lean',"import FourLists.Data.Rest\n"+''.join('import FourLists.Data.Lower%d\n'%k for k in ls)+"""
 /-! Every node of the trie `lower` is a checked entry. Written by `generate.py`. -/
 
 namespace LargeLists.Check.Data
@@ -261,7 +261,7 @@ for n in range(1,10):
     lev=[((a,)+S,max(m,a+1)) for S,m in lev for a in range(1,min(m,3)+1) if c.sf((a,)+S)]
 tot=sum(20+x for _,x in ents);acc=0;parts=[[] for _ in range(EXCHANGE)]
 for e,x in ents:parts[min(int(acc/tot*EXCHANGE),EXCHANGE-1)].append(e);acc+=20+x
-open(OUT+'/ExchangeTail.lean','w').write("""import FourLists.CheckExchange
+lean_module.write(OUT+'/ExchangeTail.lean',"""import FourLists.CheckExchange
 import FourLists.Data.Rest
 
 /-! What is lost through words of more than %d letters in the exchange. Written by `generate.py`. -/
@@ -278,7 +278,7 @@ abbrev exchangeOkFor := entriesOk D upper lower after0Long ratiosGrow top %d exc
 end LargeLists.Check.Data
 """%(MX,''.join('  | %d => %d\n'%(r,tailx(r)) for r in range(9)),MX))
 for k,p in enumerate(parts,1):
-    open(OUT+'/Exchange%d.lean'%k,'w').write("""import FourLists.Data.ExchangeTail
+    lean_module.write(OUT+'/Exchange%d.lean'%k,"""import FourLists.Data.ExchangeTail
 
 /-! Exchange, part %d of %d. Written by `generate.py`. -/
 
@@ -294,7 +294,7 @@ theorem exchange%d_ok : exchangeOkFor exchange%d = true := by decide +kernel
 end LargeLists.Check.Data
 """%(k,EXCHANGE,k,',\n   '.join(L(x) for x in p),k,k))
 ls=range(1,EXCHANGE+1)
-open(OUT+'/ExchangeKeys.lean','w').write(''.join('import FourLists.Data.Exchange%d\n'%k for k in ls)+"""
+lean_module.write(OUT+'/ExchangeKeys.lean',''.join('import FourLists.Data.Exchange%d\n'%k for k in ls)+"""
 /-! The parts of the exchange table contain all pairs. Written by `generate.py`. -/
 
 namespace LargeLists.Check.Data
@@ -325,7 +325,7 @@ print(len(ents),'pairs',[len(p) for p in parts],'terms',sum(x for _,x in ents),'
 
 # ---- ratio rows for the comparison of fees and gaps
 WR=[(row([D]+[upper_ratio(i,n) for n in range(1,35)]),row([D]+[lower_ratio(i,n) for n in range(1,35)])) for i in range(45)]
-open(OUT+'/Wide.lean','w').write("""import FourLists.Data.Numbers
+lean_module.write(OUT+'/Wide.lean',"""import FourLists.Data.Numbers
 
 /-!
 # Ratio rows for the comparison of fees and gaps

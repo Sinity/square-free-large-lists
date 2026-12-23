@@ -1,5 +1,7 @@
-import FourLists.Growth
-import FourLists.UpperStep
+module
+
+public import FourLists.Growth
+public import FourLists.UpperStep
 
 /-!
 # Growth
@@ -8,6 +10,8 @@ import FourLists.UpperStep
 every `i ≥ 10`. A pattern of period `P` is `0 c 0 c'`, where `c` has `P-1` letters and `c'` is `c`
 without its last letter.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

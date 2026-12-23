@@ -1,16 +1,20 @@
-import FourLists.Data.Wide
-import FourLists.GapData.Short1
-import FourLists.GapData.Short2
-import FourLists.GapData.Short3
-import FourLists.GapData.Short4
-import FourLists.GapData.Short5
-import FourLists.GapData.Short6
+module
+
+public import FourLists.Data.Wide
+public import FourLists.GapData.Short1
+public import FourLists.GapData.Short2
+public import FourLists.GapData.Short3
+public import FourLists.GapData.Short4
+public import FourLists.GapData.Short5
+public import FourLists.GapData.Short6
 
 /-!
 The margins of the exchange table cover the fees.
 
 Written by `generate.py`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

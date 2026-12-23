@@ -1,5 +1,7 @@
-import FourLists.CheckExchange
-import FourLists.FeeData.Rows
+module
+
+public import FourLists.CheckExchange
+public import FourLists.FeeData.Rows
 
 /-!
 # The checker for the comparison of fees and gaps
@@ -7,6 +9,8 @@ import FourLists.FeeData.Rows
 Here `S` is a list of letters 1, 2, 3 in reading order, 0 is the new letter, and `i` is the number
 of letters to come minus the length of `S`. The fees are the rows of `FeeData/Rows.lean`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

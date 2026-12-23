@@ -1,11 +1,15 @@
-import FourLists.Data.Wide
-import FourLists.Tables
+module
+
+public import FourLists.Data.Wide
+public import FourLists.Tables
 
 /-!
 # Bounds for `W (i-n) / W i` for all `i` and `n ≤ 34`
 
 `wide_valid` reads them from `wide`, as statements about natural numbers.
 -/
+
+public section
 
 namespace LargeLists.Check.Data
 

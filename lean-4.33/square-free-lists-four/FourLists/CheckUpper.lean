@@ -1,10 +1,14 @@
-import FourLists.Check
+module
+
+public import FourLists.Check
 
 /-!
 # The checker for exact counts, upper entries and growth
 
 Programs evaluated by the kernel, for words as numbers in base 4 as in `Check.lean`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

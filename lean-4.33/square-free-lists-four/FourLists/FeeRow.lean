@@ -1,7 +1,9 @@
-import FourLists.ExchangeStep
-import FourLists.FeeBound
-import FourLists.FeeData.RowsOk
-import FourLists.FeeData.SplitOk
+module
+
+public import FourLists.ExchangeStep
+public import FourLists.FeeBound
+public import FourLists.FeeData.RowsOk
+public import FourLists.FeeData.SplitOk
 
 /-!
 # The fees as numbers
@@ -11,6 +13,8 @@ block `S`, the fee is at most `row i / D * W i`, where `i = j - |S|` and `j` let
 edge. The rows are in `FeeData/Rows.lean`; the kernel has checked them with the programs of
 `CheckFee.lean`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

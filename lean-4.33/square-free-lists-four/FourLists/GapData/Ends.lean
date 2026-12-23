@@ -1,11 +1,13 @@
-import FourLists.CheckGap
-import FourLists.Data.Rest
-import FourLists.GapData.Gaps
-import FourLists.GapData.Long1
-import FourLists.GapData.Long2
-import FourLists.GapData.Long3
-import FourLists.GapData.Long4
-import FourLists.GapData.Long5
+module
+
+public import FourLists.CheckGap
+public import FourLists.Data.Rest
+public import FourLists.GapData.Gaps
+public import FourLists.GapData.Long1
+public import FourLists.GapData.Long2
+public import FourLists.GapData.Long3
+public import FourLists.GapData.Long4
+public import FourLists.GapData.Long5
 
 /-!
 # Long words
@@ -15,6 +17,8 @@ statements compare the fees for words with at least nine letters with the gaps.
 
 Written by `generate.py`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

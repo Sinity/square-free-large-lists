@@ -1,4 +1,6 @@
-import FourLists.Kills
+module
+
+public import FourLists.Kills
 
 /-!
 # Repeating a letter against writing a new one
@@ -8,6 +10,8 @@ last `j - 1` letters of `S` matter after `S o`. `exchange_window` reduces the ex
 to these letters, and `exchange_kills` compares the two counts through their kills. Nothing depends
 on the size of the alphabet.
 -/
+
+public section
 
 namespace LargeLists
 

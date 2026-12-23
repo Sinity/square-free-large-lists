@@ -1,6 +1,10 @@
-import FourLists.Data.Parts
+module
+
+public import FourLists.Data.Parts
 
 /-! Lower entries, file 8 of 10. Written by `generate.py`. -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

@@ -1,6 +1,10 @@
-import FourLists.Data.Rest
+module
+
+public import FourLists.Data.Rest
 
 /-! The words after 0, and the words with a lower entry. Written by `generate.py`. -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

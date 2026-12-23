@@ -1,6 +1,10 @@
-import FourLists.CheckCtx
+module
+
+public import FourLists.CheckCtx
 
 /-! # The rows for `0102010`, checked by the kernel: 0 or 1 before the letter 4 -/
+
+public section
 
 namespace LargeLists.Check.Data
 

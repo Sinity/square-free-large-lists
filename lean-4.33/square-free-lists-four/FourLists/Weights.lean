@@ -1,4 +1,6 @@
-import LargeLists.Main
+module
+
+public import LargeLists.Main
 
 /-!
 # Payment of invalid words by fees, for any alphabet size and any payment rule
@@ -11,6 +13,8 @@ nonnegative weights, over a finite set of its proper prefixes.
 Nothing is assumed about the size `q` of the alphabet, except that it is not empty.
 An edge `u → u c` is named by the word `u ++ [c]`.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

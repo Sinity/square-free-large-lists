@@ -1,10 +1,14 @@
-import FourLists.Data.Upper
+module
+
+public import FourLists.Data.Upper
 
 /-!
 Lower entries for words of 11 to 13 letters, part 2 of 5.
 
 Written by `generate.py`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

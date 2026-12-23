@@ -1,5 +1,7 @@
-import LargeLists.Dead
-import LargeLists.Suffix
+module
+
+public import LargeLists.Dead
+public import LargeLists.Suffix
 
 /-!
 # Fees
@@ -9,6 +11,8 @@ copy. If the charge is `Short`, it is paid by `t'` (`Second`), the first edge of
 letter is outside the alphabet current after `t`. Otherwise `t` pays. This file bounds the sum of all
 charges at one edge and compares it with the gaps.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

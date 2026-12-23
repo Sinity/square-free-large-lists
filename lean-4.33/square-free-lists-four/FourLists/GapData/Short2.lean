@@ -1,10 +1,14 @@
-import FourLists.GapData.ShortParts
+module
+
+public import FourLists.GapData.ShortParts
 
 /-!
 The exchange with fee, at most nine letters to come, file 2 of 6.
 
 Written by `generate.py`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

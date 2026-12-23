@@ -1,6 +1,10 @@
-import FourLists.Data.ExchangeTail
+module
+
+public import FourLists.Data.ExchangeTail
 
 /-! Exchange, part 1 of 2. Written by `generate.py`. -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

@@ -1,5 +1,7 @@
-import FourLists.Payers
-import FourLists.Split.Share
+module
+
+public import FourLists.Payers
+public import FourLists.Split.Share
 
 /-!
 # The share of the second payer after `0102010`
@@ -8,6 +10,8 @@ import FourLists.Split.Share
 computed with any names of the letters (`theta_eq`). A missing entry gives the share 0, so nothing
 has to be proved about the completeness of the table.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

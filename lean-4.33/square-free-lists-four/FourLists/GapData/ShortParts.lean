@@ -1,11 +1,15 @@
-import FourLists.CheckGap
-import FourLists.Data.ExchangeKeys
+module
+
+public import FourLists.CheckGap
+public import FourLists.Data.ExchangeKeys
 
 /-!
 The exchange with fee, at most nine letters to come, is checked in parts.
 
 Written by `generate.py`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

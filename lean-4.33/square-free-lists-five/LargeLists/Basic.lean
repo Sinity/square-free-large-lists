@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Squares, words and counting functions
@@ -8,6 +10,8 @@ Definitions used in the statements come first. `SquareFree`, `listCount`,
 development (`SquareFree/Core.lean`, `SquareFree/Adaptive.lean`), unchanged.
 `wordCount q` replaces `ternaryCount`.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

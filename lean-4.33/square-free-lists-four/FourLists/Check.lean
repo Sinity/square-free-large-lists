@@ -1,3 +1,5 @@
+module
+
 /-!
 # The checker for entries
 
@@ -5,6 +7,8 @@ Programs evaluated by the kernel. A word over `0,1,2,3` is a number in base 4, t
 the lowest digit; its length is kept separately. Table words have last letter 0. Nothing is proved
 here; see `Packed.lean`, `Cands.lean`, `Names.lean` and `Step.lean`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

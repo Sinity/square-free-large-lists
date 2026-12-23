@@ -1,4 +1,6 @@
-import FourLists.Table
+module
+
+public import FourLists.Table
 
 /-!
 # Growth of `W`, read from a table
@@ -7,6 +9,8 @@ Write a letter `b ≠ a` in front of a word that starts with `a`. The new word i
 begins with a square, and that square is unique. So `W (i+1) = (q-1) W i` minus the number of
 continuations of the patterns: words `a …` of length `2P-1` with period `P`, for `P ≥ 2`.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

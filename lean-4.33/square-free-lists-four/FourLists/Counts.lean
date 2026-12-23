@@ -1,6 +1,8 @@
-import LargeLists.Gap
-import FourLists.CheckUpper
-import FourLists.Names
+module
+
+public import LargeLists.Gap
+public import FourLists.CheckUpper
+public import FourLists.Names
 
 /-!
 # Exact counts and upper bounds for counts
@@ -8,6 +10,8 @@ import FourLists.Names
 `count_eq`: `count` is the number of square-free continuations. `counts_sound`: if every node of the
 trie of counts passes `countNode`, its fields 0 to 9 bound the numbers of continuations.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 
@@ -359,6 +363,19 @@ theorem counts_sound {C : Trie} (hC : C.all (countNode C) 0 0 = true) (hne : C �
 
 /-! ## Words equal up to names -/
 
+theorem idx_get (x : ℕ) : ∀ S : List ℕ, x ∈ S → S[idx x S]? = some x
+  | [], h => by simp at h
+  | a :: S, h => by
+    unfold idx
+    split
+    · rename_i h1; rw [Nat.eq_of_beq_eq_true h1]; rfl
+    · rename_i h1
+      have hne : x ≠ a := by
+        rintro rfl
+        rw [show Nat.beq x x = true from Nat.beq_refl x] at h1; cases h1
+      rw [List.getElem?_cons_succ]
+      exact idx_get x S ((List.mem_cons.mp h).resolve_left hne)
+
 theorem names_spec : ∀ (r seen : List ℕ), seen.Nodup → ∃ S : List ℕ, S.Nodup ∧ seen <+: S ∧
     names r seen = r.map (fun x => idx x S) ∧ ∀ x ∈ r, x ∈ S
   | [], seen, h => ⟨seen, h, List.prefix_rfl, rfl, by simp⟩
@@ -381,19 +398,6 @@ theorem names_spec : ∀ (r seen : List ℕ), seen.Nodup → ∃ S : List ℕ, S
       rcases List.mem_cons.mp hy with rfl | hy
       · exact hxS
       · exact b4 y hy
-where
-  idx_get (x : ℕ) : ∀ S : List ℕ, x ∈ S → S[idx x S]? = some x
-    | [], h => by simp at h
-    | a :: S, h => by
-      unfold idx
-      split
-      · rename_i h1; rw [Nat.eq_of_beq_eq_true h1]; rfl
-      · rename_i h1
-        have hne : x ≠ a := by
-          rintro rfl
-          rw [show Nat.beq x x = true from Nat.beq_refl x] at h1; cases h1
-        rw [List.getElem?_cons_succ]
-        exact idx_get x S ((List.mem_cons.mp h).resolve_left hne)
 
 theorem get_eq_find : ∀ (r : List ℕ) (T : Trie), exact.get r T = Trie.find r T
   | [], .nil => rfl
@@ -429,8 +433,8 @@ theorem names_word {L : Trie} {s : List (Fin 4)} (h : Trie.find (names (code s) 
     show (Fin.ofNat 4 (idx b.val S)).val = _ from Nat.mod_eq_of_lt (h6 b hb)] at h7
   have ma : ∀ a ∈ s, a.val ∈ S := fun a ha => h4 _ (by
     unfold code; rw [List.mem_reverse]; exact List.mem_map_of_mem ha)
-  have ga := names_spec.idx_get a.val S (ma a ha)
-  have gb := names_spec.idx_get b.val S (ma b hb)
+  have ga := idx_get a.val S (ma a ha)
+  have gb := idx_get b.val S (ma b hb)
   rw [h7, gb] at ga
   exact Fin.ext (Option.some.inj ga).symm
 

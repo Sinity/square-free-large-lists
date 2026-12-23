@@ -1,12 +1,16 @@
-import FourLists.Check
-import FourLists.Complete
-import FourLists.Table
+module
+
+public import FourLists.Check
+public import FourLists.Complete
+public import FourLists.Table
 
 /-!
 # Words as numbers, and the square test
 
 A square reported by `sqIn` is one, so `noKill` excludes only words that are no kills.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

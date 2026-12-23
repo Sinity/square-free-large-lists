@@ -1,1 +1,3 @@
-import FourLists.Main
+module
+
+public import FourLists.Main

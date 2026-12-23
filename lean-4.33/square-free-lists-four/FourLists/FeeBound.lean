@@ -1,6 +1,8 @@
-import FourLists.Weights
-import FourLists.Split
-import FourLists.Split.Cells
+module
+
+public import FourLists.Weights
+public import FourLists.Split
+public import FourLists.Split.Cells
 
 /-!
 # Upper bounds for the fees
@@ -11,6 +13,8 @@ The fee of a fresh edge is what the edge keeps as first payer (`kept`) and what 
 type of the word `S` before the edge, and `received_cases` lists everything that can arrive. No
 numbers are used here.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

@@ -1,8 +1,12 @@
-import FourLists.Packed
+module
+
+public import FourLists.Packed
 
 /-!
 # The generated candidates contain every kill
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

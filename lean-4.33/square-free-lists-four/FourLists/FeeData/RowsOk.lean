@@ -1,7 +1,11 @@
-import FourLists.CheckFee
-import FourLists.Data.Rest
+module
+
+public import FourLists.CheckFee
+public import FourLists.Data.Rest
 
 /-! # The fee rows are large enough, checked by the kernel -/
+
+public section
 
 namespace LargeLists.Check.Data
 

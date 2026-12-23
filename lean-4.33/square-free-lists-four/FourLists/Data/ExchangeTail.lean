@@ -1,7 +1,11 @@
-import FourLists.CheckExchange
-import FourLists.Data.Rest
+module
+
+public import FourLists.CheckExchange
+public import FourLists.Data.Rest
 
 /-! What is lost through words of more than 11 letters in the exchange. Written by `generate.py`. -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

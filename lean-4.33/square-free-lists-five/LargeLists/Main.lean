@@ -1,10 +1,14 @@
-import LargeLists.Potential
+module
+
+public import LargeLists.Potential
 
 /-!
 # Square-free words from lists of size at least five
 
 The main theorems are `adaptive` and `lists`; `constant` shows that the bound is attained.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

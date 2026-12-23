@@ -1,8 +1,10 @@
-import FourLists.CheckUpper
-import FourLists.Data.Upper
-import FourLists.Data.Wide
-import FourLists.FeeData.Rows
-import FourLists.Split.Cells
+module
+
+public import FourLists.CheckUpper
+public import FourLists.Data.Upper
+public import FourLists.Data.Wide
+public import FourLists.FeeData.Rows
+public import FourLists.Split.Cells
 
 /-!
 # The checker for the fees
@@ -10,6 +12,8 @@ import FourLists.Split.Cells
 A term `(c, e, row)` stands for `c/64` continuations of a word with the upper row `row`, `e` letters
 later.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

@@ -1,6 +1,10 @@
-import FourLists.CheckFee
+module
+
+public import FourLists.CheckFee
 
 /-! # The fee rows cover the shares after `0102010`, checked by the kernel in eight parts -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

@@ -1,6 +1,10 @@
-import FourLists.Data.Rest
+module
+
+public import FourLists.Data.Rest
 
 /-! All rows of the upper trie are nonzero and stable. Written by `generate.py`. -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

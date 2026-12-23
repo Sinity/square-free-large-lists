@@ -1,4 +1,6 @@
-import FourLists.Split.Data
+module
+
+public import FourLists.Split.Data
 
 /-!
 # Looking up the share of the second payer
@@ -7,6 +9,8 @@ The letters of `S = 0102010` and the letter `z` have the names 0, 1, 2 and 3. `c
 history before `S`, `R` the word between the two payers, `t` the letter of the second payer. A
 square is given by its cell: `r = |Y|` and `δ = |B| - |S| - 1`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Split
 

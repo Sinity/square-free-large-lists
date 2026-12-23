@@ -1,10 +1,14 @@
-import LargeLists.Basic
+module
+
+public import LargeLists.Basic
 
 /-!
 # Growth of the reference counts, and the general lower bound for `F h k`
 
 `lam` and `rho` are rational bounds valid for every alphabet of at least five letters.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

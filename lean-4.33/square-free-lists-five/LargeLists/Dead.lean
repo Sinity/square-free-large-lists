@@ -1,4 +1,6 @@
-import LargeLists.Gap
+module
+
+public import LargeLists.Gap
 
 /-!
 # Words after which every letter completes a square
@@ -6,6 +8,8 @@ import LargeLists.Gap
 If `S` is square-free and `S y`, `S y'` end in squares of periods `p < p'` with `y ≠ y'`, then
 `2 p ≤ p'`. So a word that is dead for four letters has at least 15 letters.
 -/
+
+@[expose] public section
 
 namespace LargeLists
 

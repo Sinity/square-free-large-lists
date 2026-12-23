@@ -1,4 +1,6 @@
-import FourLists.Split.Share
+module
+
+public import FourLists.Split.Share
 
 /-!
 # The part of the split costs that stays with the first payer
@@ -6,6 +8,8 @@ import FourLists.Split.Share
 After `c S z`, with `S z = 01020103`, a square with `r + δ ≤ 4` is given by `δ` and `Y`. The list
 `cellList c` contains all of them, `weight / 64` is the part that the first payer keeps.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Split
 

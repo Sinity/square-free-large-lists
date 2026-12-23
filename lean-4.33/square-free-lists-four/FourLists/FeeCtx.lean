@@ -1,7 +1,9 @@
-import FourLists.FeeData.CtxOk1
-import FourLists.FeeData.CtxOk2
-import FourLists.FeeData.CtxOk3
-import FourLists.FeeRow
+module
+
+public import FourLists.FeeData.CtxOk1
+public import FourLists.FeeData.CtxOk2
+public import FourLists.FeeData.CtxOk3
+public import FourLists.FeeRow
 
 /-!
 # The fee of an edge after `0102010`
@@ -9,6 +11,8 @@ import FourLists.FeeRow
 `seven_fits`: what such an edge keeps is at most the row of `ctxRows` for the letters before `S`. It
 receives nothing, since `S` is dead.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

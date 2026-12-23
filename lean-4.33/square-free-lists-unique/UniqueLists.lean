@@ -1,1 +1,3 @@
-import UniqueLists.Main
+module
+
+public import UniqueLists.Main

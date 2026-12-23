@@ -1,5 +1,7 @@
-import FourLists.CheckExchange
-import FourLists.UpperStep
+module
+
+public import FourLists.CheckExchange
+public import FourLists.UpperStep
 
 /-!
 # The list of pairs is complete
@@ -8,6 +10,8 @@ Name the letters of a word `S` without 0 as `1, 2, 3` in order of appearance fro
 on. `pair_mem`: if `keysOk` returns `true`, then for each `S` with at most nine letters and each `y`
 in `S` with `S y` square-free the renamed pair is in the list.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

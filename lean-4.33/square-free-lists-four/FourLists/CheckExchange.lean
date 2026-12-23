@@ -1,4 +1,6 @@
-import FourLists.CheckUpper
+module
+
+public import FourLists.CheckUpper
 
 /-!
 # The checker for the exchange of `o` and `y`
@@ -7,6 +9,8 @@ import FourLists.CheckUpper
 continuations of `S 0` and `S y` through the kills after `S 0` (all with at most `M` letters) and a
 supplied list of kills after `S y`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

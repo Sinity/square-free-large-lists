@@ -1,4 +1,6 @@
-import FourLists.Data.Numbers
+module
+
+public import FourLists.Data.Numbers
 
 /-!
 # Ratio rows for the comparison of fees and gaps
@@ -6,6 +8,8 @@ import FourLists.Data.Numbers
 Written by `generate.py`. Row `i` (`i = 0, …, 44`) bounds `D W (i-n) / W i` from above and from below for `n ≤ 34`;
 row 44 serves all larger `i`.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check.Data
 

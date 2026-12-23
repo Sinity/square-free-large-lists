@@ -1,4 +1,6 @@
-import LargeLists
+module
+
+public import LargeLists
 
 /-!
 # A word ending in a new letter can always be continued
@@ -8,6 +10,8 @@ step, then the number of square-free continuations of `u c` at least doubles wit
 in a continuation cannot have the new letter `c` in its second half, so a bad last letter is determined by
 a shorter continuation and the period.
 -/
+
+@[expose] public section
 
 namespace UniqueLists
 
@@ -197,7 +201,7 @@ theorem good_reverse {w : List α} (h : Good w) : Good w.reverse := by
   simpa using this
 
 /-- A square-free word of every positive length over four letters with a given last letter. -/
-theorem exists_last {A : Finset α} (hA : 4 ≤ A.card) {y : α} (hy : y ∈ A) (k : ℕ) :
+theorem exists_last {A : Finset α} (hA : 4 ≤ A.card) (y : α) (k : ℕ) :
     ∃ u : List α, u.length = k ∧ (∀ a ∈ u, a ∈ A) ∧ Good (u ++ [y]) := by
   obtain ⟨v, h1, h2, h3⟩ := exists_ext (choices := fun _ => A) (u := []) (c := y)
     (by simpa using (good_single y).left (w := [])) (by simp) k fun _ _ => hA

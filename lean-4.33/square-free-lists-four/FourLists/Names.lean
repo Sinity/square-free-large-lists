@@ -1,11 +1,15 @@
-import FourLists.Cands
-import FourLists.CheckUpper
+module
+
+public import FourLists.Cands
+public import FourLists.CheckUpper
 
 /-!
 # Lookup up to names
 
 The row found by `look` belongs to a table word that is, up to names, an end of the word looked up.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 

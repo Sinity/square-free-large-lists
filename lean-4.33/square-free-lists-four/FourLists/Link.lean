@@ -1,6 +1,10 @@
-import FourLists.Counts
+module
+
+public import FourLists.Counts
 
 /-! # The nodes of a trie as a list -/
+
+public section
 
 namespace LargeLists.Check
 

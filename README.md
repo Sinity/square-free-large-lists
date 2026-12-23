@@ -6,7 +6,7 @@
 
 A word is *square-free* if it has no two equal adjacent blocks. Suppose that at every step someone offers a list of *q* letters, which may depend on everything written so far, and the next letter must come from the list.
 
-**Theorem.** For *q* ≥ 4, at least as many square-free words of length *n* can be written as over one fixed alphabet of *q* letters. Offering the same letters every time gives equality. For lists fixed in advance, equality holds only if all lists are equal (Theorem 2 of the paper).
+**Theorem.** For *q* ≥ 4, at least as many square-free words of length *n* can be written as over one fixed alphabet of *q* letters. Offering the same letters every time gives equality. For lists fixed in advance, equality holds only if all lists are equal (Theorem 2 of the paper). If letters are drawn at random and none ever has conditional probability above 1/*q*, the word is square-free with at least the probability that belongs to independent uniform letters from *q* letters (Theorem 3).
 
 ![Table with bars. After 012345 the new letter 6 leaves 2640 continuations by five letters; the old letters 0 to 5 leave 2639, 2636, 2622, 2552, 2200 and 0](paper/figure.svg)
 
@@ -16,7 +16,7 @@ Rosenfeld conjectured the theorem for *q* = 3. That case is proved in [Square-fr
 
 ## What Lean checks
 
-In each project a file `Check.lean` restates the definitions from scratch. Reading that one file is enough to know what has been proved. All proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`.
+In each project one file, `Check.lean`, `CheckUnique.lean` or `CheckSquareFree.lean`, restates the definitions from scratch. Reading that one file is enough to know what has been proved. All proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`.
 
 **Main project** (this folder, Lean and Mathlib 4.37.1), in [`Check.lean`](Check.lean):
 
@@ -28,14 +28,15 @@ In each project a file `Check.lean` restates the definitions from scratch. Readi
 | `Check.below`, `Check.below_eq` | The same comparison below a given word with at most *q* different letters, and equality if all letters written so far are always offered again. |
 | `Check.trees_eq` | Equality for adaptive lists that always offer all letters written so far again. |
 
-**Four letters and Theorem 2** (Lean and Mathlib 4.33.1), in [`lean-4.33`](lean-4.33/):
+**Four letters, Theorem 2 and Theorem 3** (Lean and Mathlib 4.33.1), in [`lean-4.33`](lean-4.33/):
 
 | Project | Statement |
 |---|---|
 | [`square-free-lists-four`](lean-4.33/square-free-lists-four/Check.lean) | `Check.trees` and `Check.fixed_lists` for all *q* ≥ 4. |
 | [`square-free-lists-unique-four`](lean-4.33/square-free-lists-unique-four/CheckUnique.lean) | `CheckUnique.fixed_lists_unique`: Theorem 2 for all *q* ≥ 4. |
+| [`square-free-random`](lean-4.33/square-free-random/CheckSquareFree.lean) | `CheckSquareFree.square_free`: if *q* ≥ 4 and none of the first *n* letters ever has conditional probability above 1/*q*, whatever was written before with positive probability, the word of length *n* is square-free with probability at least T/*q*ⁿ, where T is the number of square-free words of length *n* over *q* letters.<br>`CheckSquareFree.square_free_eq`: if the letters are independent and *n* ≥ 2, equality holds if and only if all are uniform on one set of *q* letters. |
 
-Section 6 of the paper lists which lemma is which Lean theorem, and what is not in Lean (Theorem 3 on random letters and a few numbers).
+Section 6 of the paper lists which lemma is which Lean theorem, and what is not in Lean (a few numbers and examples).
 
 ```sh
 lake exe cache get
@@ -46,7 +47,7 @@ lake comparator --config comparator.json   # Challenge.lean against Check.lean
 **Independent checkers** (23 December 2026, on our own machine, so not an independent rebuild):
 
 - **Main project:** Comparator compared `Challenge.lean` with `Check.lean` and accepted all six theorems of the table with Lean's kernel. NanoDa and con-ron accepted the same six.
-- **Projects in `lean-4.33`:** there is no Comparator for Lean 4.33.1, so no tool has compared their statements with a separate statement file. Instead we exported the theorems of each `Check.lean` or `CheckUnique.lean` with everything they depend on, and three checkers accepted the exported proofs: NanoDa, con-ron and the kernel of Lean 4.37.1. The [README there](lean-4.33/README.md) names the theorems.
+- **Projects in `lean-4.33`:** there is no Comparator for Lean 4.33.1, so no tool has compared their statements with a separate statement file. Instead we exported the theorems of each `Check.lean` or `CheckUnique.lean` with everything they depend on, and three checkers accepted the exported proofs: NanoDa, con-ron and the kernel of Lean 4.37.1. The [README there](lean-4.33/README.md) names the theorems. These runs were made before the module headers were added to the files, which changed none of these statements and only two helper lemmas in the proofs. The theorems of `square-free-random` have not been checked in this way yet.
 
 ## Scripts
 

@@ -1,1 +1,3 @@
-import LargeLists.Main
+module
+
+public import LargeLists.Main

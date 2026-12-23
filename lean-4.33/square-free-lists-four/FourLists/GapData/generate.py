@@ -6,7 +6,7 @@ Words are numbers in base 4, last letter lowest."""
 import sys,os,json,glob,re,ast
 sys.dont_write_bytecode=True
 sys.path.insert(0,sys.argv[1])
-import q4relaxed as c
+import q4relaxed as c,lean_module
 OUT=os.path.dirname(os.path.abspath(__file__));LONG=int(sys.argv[2]) if len(sys.argv)>2 else 5
 SHORT=int(sys.argv[3]) if len(sys.argv)>3 else 6
 c.setup(json.load(open(os.path.join(sys.argv[1],'q4relaxed.json'))));D=c.D;O=3;SHIFT=4
@@ -16,7 +16,7 @@ L=lambda x:str(x).replace(' ','')
 new=lambda w:tuple(0 if x==O else x+1 for x in w)           # names of the Lean files: 0 is the new letter
 back=lambda w:c.can(tuple(w)[::-1])
 def put(name,imports,doc,body):
-    open(OUT+'/%s.lean'%name,'w').write(''.join('import FourLists.%s\n'%m for m in imports)
+    lean_module.write(OUT+'/%s.lean'%name,''.join('import FourLists.%s\n'%m for m in imports)
       +"\n/-!\n%s\n\nWritten by `generate.py`.\n-/\n\nnamespace LargeLists.Check.Data\n\nset_option maxRecDepth 100000\n\n%s\nend LargeLists.Check.Data\n"%(doc,body))
 
 # ---- rows and words for 3 to 9 letters

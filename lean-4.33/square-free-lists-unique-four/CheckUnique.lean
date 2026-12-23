@@ -1,5 +1,7 @@
-import FourLists
-import UniqueLists
+module
+
+public import FourLists
+public import UniqueLists
 
 /-!
 # Fixed lists of four or more letters: equality only for equal lists
@@ -8,6 +10,8 @@ The definitions and the statement from scratch; reading this file is enough to k
 The proof joins two projects: the inequality for trees (`FourLists`) and the equality case that
 follows from it (`UniqueLists`).
 -/
+
+@[expose] public section
 
 namespace CheckUnique
 

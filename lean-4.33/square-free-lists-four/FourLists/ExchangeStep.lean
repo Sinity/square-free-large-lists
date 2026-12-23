@@ -1,6 +1,8 @@
-import FourLists.CheckExchange
-import FourLists.Exchange
-import FourLists.GrowthStep
+module
+
+public import FourLists.CheckExchange
+public import FourLists.Exchange
+public import FourLists.GrowthStep
 
 /-!
 # Soundness of the checker for the exchange
@@ -9,6 +11,8 @@ import FourLists.GrowthStep
 ≥ 10`, with the margins `g` of the list (as fractions of `D`). All bounds are statements about
 natural numbers.
 -/
+
+@[expose] public section
 
 namespace LargeLists.Check
 
