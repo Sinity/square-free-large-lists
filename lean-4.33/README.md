@@ -9,7 +9,18 @@ Four Lake projects that use Lean and Mathlib 4.33.1. They are not part of the bu
 | [`square-free-lists-unique`](square-free-lists-unique/) | The proof that Theorem 2 follows from Theorem 1, for every *q* ≥ 4 (`Check.fixed_lists_of_trees`). |
 | [`square-free-lists-five`](square-free-lists-five/) | The proof of Theorem 1 for *q* ≥ 5 for this version of Lean. |
 
-In each folder `Check.lean` (`CheckUnique.lean` in the second) restates the definitions from scratch, has the statements and prints the axioms. All use only `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`. They are checked by Lean's own kernel; independent checkers have not been run on them.
+In each folder `Check.lean` (`CheckUnique.lean` in the second) restates the definitions from scratch, has the statements and prints the axioms. All use only `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`.
+
+Comparator does not exist for Lean 4.33.1. Instead, on 23 December 2026, we exported these theorems with everything they depend on, and NanoDa, con-ron and the kernel of Lean 4.37.1 accepted all of them:
+
+| Folder | Theorems |
+|---|---|
+| `square-free-lists-four` | `Check.trees`, `Check.fixed_lists` |
+| `square-free-lists-unique-four` | `CheckUnique.fixed_lists_unique` |
+| `square-free-lists-unique` | `Check.fixed_lists`, `Check.fixed_lists_of_trees` |
+| `square-free-lists-five` | `Check.trees`, `Check.fixed_lists` |
+
+This checks the proofs. That the statements say what the paper says has to be read in the `Check` files.
 
 ## Building
 

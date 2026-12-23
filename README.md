@@ -43,7 +43,10 @@ lake build                                 # main project; prints the axiom repo
 lake comparator --config comparator.json   # Challenge.lean against Check.lean
 ```
 
-For version 1 of the paper Comparator accepted `trees`, `fixed_lists` and `constant` of the main project with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild. Comparator has not been run on the present version or on the projects in `lean-4.33`.
+**Independent checkers** (23 December 2026, on our own machine, so not an independent rebuild):
+
+- **Main project:** Comparator compared `Challenge.lean` with `Check.lean` and accepted all six theorems of the table with Lean's kernel. NanoDa and con-ron accepted the same six.
+- **Projects in `lean-4.33`:** there is no Comparator for Lean 4.33.1, so no tool has compared their statements with a separate statement file. Instead we exported the theorems of each `Check.lean` or `CheckUnique.lean` with everything they depend on, and three checkers accepted the exported proofs: NanoDa, con-ron and the kernel of Lean 4.37.1. The [README there](lean-4.33/README.md) names the theorems.
 
 ## Scripts
 
