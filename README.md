@@ -2,7 +2,7 @@
 
 [Paper (PDF)](paper/square-free-large-lists.pdf) · [Statements and definitions with proofs: `Check.lean`](Check.lean) · [Statements only: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
 
-[Hexagon 2612.06026](https://hexagonmath.org/2612.06026) · [Diderot](https://projectdiderot.com/papers/0f5d39a9-69c3-46f3-a5d4-be5349991059) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&version=1)
+[Hexagon 2612.06026](https://hexagonmath.org/2612.06026) · [Diderot](https://projectdiderot.com/papers/c1dbc040-bc50-4b15-840d-39f0f1301377) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&version=1)
 
 A word is *square-free* if it has no two equal adjacent blocks. Suppose that at every step someone offers a list of *q* letters, which may depend on everything written so far, and the next letter must come from the list.
 
@@ -47,7 +47,7 @@ lake comparator --config comparator.json   # Challenge.lean against Check.lean
 **Independent checkers** (23 December 2026, on our own machine, so not an independent rebuild):
 
 - **Main project:** Comparator compared `Challenge.lean` with `Check.lean` and accepted all six theorems of the table with Lean's kernel. NanoDa and con-ron accepted the same six.
-- **Projects in `lean-4.33`:** there is no Comparator for Lean 4.33.1, so no tool has compared their statements with a separate statement file. Instead we exported the theorems of each `Check.lean` or `CheckUnique.lean` with everything they depend on, and three checkers accepted the exported proofs: NanoDa, con-ron and the kernel of Lean 4.37.1. The [README there](lean-4.33/README.md) names the theorems. These runs were made before the module headers were added to the files, which changed none of these statements and only two helper lemmas in the proofs. The theorems of `square-free-random` have not been checked in this way yet.
+- **Projects in `lean-4.33`:** there is no Comparator for Lean 4.33.1, so no tool has compared their statements with a separate statement file. Instead we exported the theorems of each `Check.lean` or `CheckUnique.lean` with everything they depend on, and three checkers accepted the exported proofs: NanoDa, con-ron and the kernel of Lean 4.37.1. The [README there](lean-4.33/README.md) names the theorems. These runs were made before the module headers were added to the files, which changed none of these statements and only two helper lemmas in the proofs. The theorems of `square-free-random` have been checked by the kernel of Lean 4.33.1 only, in the build.
 
 ## Scripts
 

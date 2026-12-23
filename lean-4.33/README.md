@@ -21,7 +21,7 @@ Comparator does not exist for Lean 4.33.1. Instead, on 23 December 2026, we expo
 | `square-free-lists-unique` | `Check.fixed_lists`, `Check.fixed_lists_of_trees` |
 | `square-free-lists-five` | `Check.trees`, `Check.fixed_lists` |
 
-These runs were made before the module headers were added to the files, which changed none of these statements and only two helper lemmas in the proofs, and they have not been repeated. The theorems of `square-free-random` have not been checked in this way yet.
+These runs were made before the module headers were added to the files, which changed none of these statements and only two helper lemmas in the proofs, and they have not been repeated. The theorems of `square-free-random` have been checked by the kernel of Lean 4.33.1 only, in the build.
 
 This checks the proofs. That the statements say what the paper says has to be read in the `Check` files.
 
