@@ -163,7 +163,7 @@
 \end{tikzpicture}}
 \makeatother
 \hypersetup{pdftitle={Square-free words from large lists},pdfsubject={Constant lists minimize the number of square-free words},pdfkeywords={combinatorics on words, online nonrepetitive colouring, Thue, formal languages}}
-\field{COMBINATORICS ON WORDS}\version{Version 3}\paperdate{23 December 2026}
+\field{COMBINATORICS ON WORDS}\version{Version 4}\paperdate{23 December 2026}
 \shorttitle{Square-free words from large lists}
 \footlinks{\href{\question}{The conjecture for three letters}\slashsep\hyperref[sec:6]{What is verified}}
 \newcommand{\question}{https://arxiv.org/pdf/2611.26768\#page=13}
@@ -204,7 +204,7 @@ at least $c\,(5/4)^n$ words of length $n$~\cite{1}. He conjectured that identica
 worst case for three letters, and expects the same when the lists are chosen adaptively
 \cite[\S8]{1}; an earlier form of both questions is in~\cite[\S6]{2}. The case $q=3$ was settled in~\cite{3}
 with a large finite certificate, and the inequality for all $q\ge3$ was conjectured there from
-computations up to length 13. The idea of paying for lost squares with fees on edges that write a new letter comes from that paper. For lists of $r\ge4$ letters, the best general statement we
+computations up to length 13. The idea of paying for lost squares with fees on edges that write a new letter comes from that paper. The matching in the proof of Lemma~2, which compares a new letter with an omitted old one, was proposed for $q=3$ and lists fixed in advance by BeiningWu~\cite{8}, as a way to deduce the inequality from a comparison at one new letter. For lists of $r\ge4$ letters, the best general statement we
 found is a lower bound: at least $\bigl(\half(r+\sqrt{r^2-4r})\bigr)^n$ words~\cite[Theorem~3.8]{4}.
 For $r=4$ this is $2^n$, and Rosenfeld improved it to $2.45^n$~\cite[\S3]{2}, noting the intuition that identical lists are the worst case.
 These bounds do not compare a list assignment with the constant one.
@@ -654,7 +654,7 @@ Section 7:  Theorem~1 for $q\le2$ & \lean{adaptive_few}\\
 
 \textbf{Not in Lean.} The searches in Section~1, for injections up to length $5$, for the numbers $96$ and $115$, and for the minima with four letters, come from short exact programs. The proofs do not use them. The deficits in Figure~2 are differences of the checked numbers, and its column $W_{5-r}$ comes from the same programs. The examples in Section~7 that show that Theorem~2 fails for $q\le2$ have only the hand proof given there.
 
-\textbf{Changes.} Version~1 proved Theorems~1 and~2 for $q\ge5$, and only Theorem~1 was in Lean. New in version~2 are the case $q=4$ in Section~7, Lean proofs of Theorem~2 and of the further claims above, Theorem~3, equality for adaptive lists, and the remark on starting from a given word. New in version~3 is the Lean proof of Theorem~3. No statement has been withdrawn.
+\textbf{Changes.} Version~4 adds the credit to BeiningWu in the background section; nothing else changed. Version~1 proved Theorems~1 and~2 for $q\ge5$, and only Theorem~1 was in Lean. New in version~2 are the case $q=4$ in Section~7, Lean proofs of Theorem~2 and of the further claims above, Theorem~3, equality for adaptive lists, and the remark on starting from a given word. New in version~3 is the Lean proof of Theorem~3. No statement has been withdrawn.
 
 \parttitle{7}{Four letters, and smaller lists}
 \begin{center}\small\renewcommand{\arraystretch}{1.25}
@@ -807,6 +807,7 @@ arXiv:2609.08540 (2026). The bound is stated for $\Delta(G)\ge3$; the paper also
 arXiv:2608.19773 (2026).}
 \bibentry{7}{Vuong Bui and Matthieu Rosenfeld, \href{https://arxiv.org/abs/2512.03670}{\emph{There exist infinite cube-free words over any sequence of binary alphabets}},
 arXiv:2512.03670 (2025).}
+\bibentry{8}{BeiningWu, note 2902493 of 19 December 2026 on the \href{https://lefttosolve.com/api/desk/board?problem=square-free-words-from-three-letter-lists&since=0}{desk} of the Left to Solve problem \href{https://lefttosolve.com/p/square-free-words-from-three-letter-lists}{\emph{Do identical three-letter lists minimize the number of square-free words?}}}
 
 \provenance{Sinity selected and directed this research project. Claude agents (Anthropic, Opus 5.6) found the arguments, reviewed them, formalized the theorems in Lean and wrote this
 paper. The idea of fees comes from~\cite{3}, whose provenance names the other models involved. Gemini 4 Neon (Google) audited two earlier written proofs, for $q\ge6$ and for $q=5$, and judged both sound; those audits do not cover the text given here. No human mathematical review is claimed.}
